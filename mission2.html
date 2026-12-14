@@ -32,7 +32,7 @@
 </div>
 <p class="muted">Enter the number represented by each binary code. When all five numbers are correct, the team name will be revealed.</p>
 </section>
-<section class="team-grid" aria-label="Team identity decoding challenges">
+<section class="team-grid" id="teamGrid" aria-label="Team identity decoding challenges">
 <article class="team-card" style="--team:#55aaf3" data-team="PIXEL">
 <div class="team-top"><span class="team-color">BLUE TEAM</span><span class="team-id">TEAM 01</span></div>
 <div class="team-code"><div class="letter-code"><span class="binary">10000</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-0">Number for binary code 10000</label><input id="PIXEL-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10000 to a number"></div><div class="letter-code"><span class="binary">01001</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-1">Number for binary code 01001</label><input id="PIXEL-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01001 to a number"></div><div class="letter-code"><span class="binary">11000</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-2">Number for binary code 11000</label><input id="PIXEL-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 11000 to a number"></div><div class="letter-code"><span class="binary">00101</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-3">Number for binary code 00101</label><input id="PIXEL-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00101 to a number"></div><div class="letter-code"><span class="binary">01100</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-4">Number for binary code 01100</label><input id="PIXEL-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01100 to a number"></div></div>
@@ -70,34 +70,55 @@
 <div class="team-reveal" id="reveal-INPUT" hidden><span>TEAM IDENTITY RECOVERED</span><strong>INPUT</strong></div>
 </article>
 </section>
-<div class="mission-bottom"><strong>MISSION COMPLETE?</strong> Once your team has recovered its name, remember it: you will need it for the next challenges. Each colour identifies a pair of team names.</div>
+<div class="mission-bottom" id="teacherHandoff"><strong>MISSION 2 COMPLETE?</strong> Show your recovered team name to your teacher. They will check your result and give you the access code for the next mission. Do not move to another mission without your teacher's instruction.</div>
+<div class="mission-bottom" id="accessDenied" hidden><strong>ACCESS NOT AUTHORISED.</strong> Return to Mission 1 and enter the individual access code given to your team by the teacher.</div>
 <footer><span>ROBOLENGUA · VIELHA 2027</span><span>THINK · DECODE · CONNECT</span></footer>
 </main>
 <script>
-const teamSolutions={"PIXEL":[16,9,24,5,12],"ROBOT":[18,15,2,15,20],"DEBUG":[4,5,2,21,7],"CODES":[3,15,4,5,19],"LOGIC":[12,15,7,9,3],"INPUT":[9,14,16,21,20]};
-document.querySelectorAll("[data-decode]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const team=button.dataset.decode;
-    const values=teamSolutions[team];
-    const inputs=values.map((_,i)=>document.getElementById(team+"-"+i));
-    const feedback=document.getElementById("feedback-"+team);
-    const valid=inputs.every((input,i)=>input.value.trim()!=="" && Number(input.value)===values[i]);
-    if(!valid){feedback.textContent="Not quite. Check each binary conversion and try again.";feedback.classList.remove("good");return;}
-    feedback.textContent="All five numbers are correct!";feedback.classList.add("good");
-    inputs.forEach(input=>input.disabled=true);
-    button.disabled=true;button.textContent="IDENTITY FOUND ✓";
-    document.getElementById("reveal-"+team).hidden=false;
-    localStorage.setItem("roboLinguaTeam-"+team,"complete");
-  });
-});
-Object.keys(teamSolutions).forEach(team=>{
+const authorisedTeams = {
+ "PIXEL":"HELLO27","ROBOT":"BONJOUR27","DEBUG":"CIRCUIT27",
+ "CODES":"ROBOTICS27","LOGIC":"CREATE27","INPUT":"PARLE27"
+};
+const params = new URLSearchParams(window.location.search);
+const team = (params.get("team") || "").toUpperCase();
+const access = (params.get("access") || "").toUpperCase();
+const authorised = authorisedTeams[team] && authorisedTeams[team] === access;
+const teamGrid = document.getElementById("teamGrid");
+if (!authorised) {
+ teamGrid.hidden = true;
+ document.getElementById("accessDenied").hidden = false;
+ document.getElementById("teacherHandoff").hidden = true;
+} else {
+ document.querySelectorAll(".team-card").forEach(card => {
+   if (card.dataset.team !== team) card.remove();
+ });
+}
+const teamSolutions = {
+ "PIXEL":[16,9,24,5,12],"ROBOT":[18,15,2,15,20],"DEBUG":[4,5,2,21,7],
+ "CODES":[3,15,4,5,19],"LOGIC":[12,15,7,9,3],"INPUT":[9,14,16,21,20]
+};
+if (authorised) {
+ const button = document.querySelector('[data-decode="'+team+'"]');
+ button.addEventListener("click",()=>{
+   const values=teamSolutions[team];
+   const inputs=values.map((_,i)=>document.getElementById(team+"-"+i));
+   const feedback=document.getElementById("feedback-"+team);
+   const valid=inputs.every((input,i)=>input.value.trim()!=="" && Number(input.value)===values[i]);
+   if(!valid){feedback.textContent="Not quite. Check each binary conversion and try again.";feedback.classList.remove("good");return;}
+   feedback.textContent="All five numbers are correct!";feedback.classList.add("good");
+   inputs.forEach(input=>input.disabled=true);
+   button.disabled=true;button.textContent="IDENTITY FOUND ✓";
+   document.getElementById("reveal-"+team).hidden=false;
+   localStorage.setItem("roboLinguaTeam-"+team,"complete");
+ });
  if(localStorage.getItem("roboLinguaTeam-"+team)==="complete"){
-  const inputs=teamSolutions[team].map((_,i)=>document.getElementById(team+"-"+i));
-  inputs.forEach((input,i)=>{input.value=teamSolutions[team][i];input.disabled=true;});
-  const button=document.querySelector('[data-decode="'+team+'"]');button.disabled=true;button.textContent="IDENTITY FOUND ✓";
-  const feedback=document.getElementById("feedback-"+team);feedback.textContent="Identity already recovered on this device.";feedback.classList.add("good");
-  document.getElementById("reveal-"+team).hidden=false;
+   const values=teamSolutions[team];
+   values.forEach((value,i)=>{const input=document.getElementById(team+"-"+i);input.value=value;input.disabled=true;});
+   button.disabled=true;button.textContent="IDENTITY FOUND ✓";
+   const feedback=document.getElementById("feedback-"+team);
+   feedback.textContent="Identity already recovered on this device.";feedback.classList.add("good");
+   document.getElementById("reveal-"+team).hidden=false;
  }
-});
+}
 </script>
 </body></html>
