@@ -12,9 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
+
+<style>.access-entry{width:min(100%,390px)}.access-entry label{font:9px var(--mono);letter-spacing:.1em;color:var(--cyan)}.access-entry .answer-row{margin-top:8px}.access-entry input{letter-spacing:.08em}.access-entry .feedback{margin-bottom:0}</style>
 </head>
 <body>
-  <div class="topbar"><a class="brand" href="index.html"><span class="brand-mark">R</span> ROBOLENGUA</a><span class="topbar-tag">LANGUAGE × CODE × ROBOTICS</span></div>
+  <div class="topbar"><a class="brand" href="index.html"><span class="brand-mark">R</span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span></div>
   <main class="shell">
     <section class="hero">
       <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#001</span></div>
@@ -60,8 +62,12 @@
           <p class="feedback" id="feedback17" aria-live="polite"></p>
         </div>
         <div class="unlock-panel" id="unlockPanel" hidden>
-          <div><span class="unlock-kicker">SIGNAL RESTORED</span><h3>Well done, team!</h3><p>You have recovered the first part of the communication system. The next mission is now available.</p></div>
-          <a class="next-button" href="mission2.html">NEXT MISSION <span>↗</span></a>
+          <div><span class="unlock-kicker">SIGNAL RESTORED</span><h3>Mission 1 complete!</h3><p>Go to your teacher. They will check your result and give your team its individual access code.</p></div>
+          <div class="access-entry">
+            <label for="teamAccessCode">ENTER YOUR TEAM ACCESS CODE</label>
+            <div class="answer-row"><input id="teamAccessCode" type="text" maxlength="12" autocomplete="off" placeholder="ACCESS CODE"><button class="check-button" id="accessButton">UNLOCK</button></div>
+            <p class="feedback" id="accessFeedback" aria-live="polite"></p>
+          </div>
         </div>
         <div class="progress-wrap"><div class="progress-label"><span>MISSION PROGRESS</span><span id="progressText">0 / 2 SIGNALS DECODED</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
       </section>
