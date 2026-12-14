@@ -4,69 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10172a">
-  <meta name="description" content="ROBO LINGUA — Lost in Translation. A language, coding and robotics challenge.">
-  <title>ROBO LINGUA | Lost in Translation</title>
+  <meta name="description" content="Robolengua — an English and French language, coding and robotics challenge in Vielha.">
+  <title>Robolengua | Program · Create · Communicate</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
 </head>
-<body>
-  <div class="topbar"><a class="brand" href="./"><span class="brand-mark">R</span> ROBO LINGUA</a><span class="topbar-tag">LANGUAGE × CODE × ROBOTICS</span></div>
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#001</span></div>
-      <h1>LOST IN<br><span>TRANSLATION.</span></h1>
-      <p class="hero-copy">A communication failure has left our robot unable to understand the world. Your team must recover its language system — one challenge at a time.</p>
-      <div class="hero-meta"><span>MISSION 01</span><span>·</span><span>BINARY SECRET DECODER</span><span>·</span><span>TEAMWORK REQUIRED</span></div>
+<body class="landing-body">
+  <div class="topbar"><a class="brand" href="./"><span class="brand-mark">R</span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span></div>
+  <main class="landing-shell">
+    <section class="landing-hero">
+      <div class="landing-copy">
+        <div class="eyebrow"><span class="pulse"></span> VIELHA · 2027 <span class="eyebrow-code">#ROBO</span></div>
+        <h1>PROGRAM.<br><span>CREATE.</span><br>COMMUNICATE.</h1>
+        <p class="landing-lead">Different languages. Same ideas. A brighter future.</p>
+        <p class="landing-description">Welcome to Robolengua — where English, French, robotics and coding come together. Take on the challenges, work as a team and discover how technology can bring languages to life.</p>
+        <div class="language-tags"><span>HELLO!</span><span>BONJOUR!</span><span>LET'S CODE!</span></div>
+        <a class="landing-cta" href="stations/station-1.html">START THE CHALLENGE <span>↗</span></a>
+        <div class="landing-note">ONE TEAM · TWO LANGUAGES · ENDLESS IDEAS</div>
+      </div>
+      <div class="poster-frame">
+        <div class="poster-glow"></div>
+        <img class="poster-image" src="assets/robolengua-poster.webp" alt="Robolengua poster: a friendly robot, coding, robotics and language learning in the Pyrenees">
+        <div class="poster-caption"><span>ROBOTICS / LANGUAGES / CREATIVITY</span><span>VIELHA 2027</span></div>
+      </div>
     </section>
-
-    <section class="mission-grid">
-      <aside class="mission-card">
-        <div class="card-label">INCOMING TRANSMISSION</div>
-        <div class="robot-face" aria-hidden="true"><div class="robot-eyes"><i></i><i></i></div><div class="robot-mouth"></div></div>
-        <h2>Can you hear me?</h2>
-        <p class="muted">My language processor has crashed. I can only read signals made of <strong>0</strong> and <strong>1</strong>.</p>
-        <div class="signal-line"><span>01001001</span><span class="signal-status">SIGNAL WEAK</span></div>
-        <div class="card-foot">ROBOT ID: RL-01 / STATUS: RECOVERY MODE</div>
-      </aside>
-
-      <section class="work-card">
-        <div class="section-heading"><div><div class="card-label">YOUR FIRST CHALLENGE</div><h2>Binary Secret Decoder</h2></div><span class="station-number">01<span>/03</span></span></div>
-        <p class="intro">Computers communicate using only two digits: <strong>0</strong> and <strong>1</strong>. This is called <strong>binary code</strong>.</p>
-        <div class="binary-key">
-          <div class="key-item"><span class="bit zero">0</span><div><b>OFF</b><small>Do not add the value.</small></div></div>
-          <div class="key-item"><span class="bit one">1</span><div><b>ON</b><small>Add the value.</small></div></div>
-        </div>
-        <h3>How does it work?</h3>
-        <p class="muted">Each position has a value. From left to right, the values are <strong>16, 8, 4, 2, 1</strong>. Read each bit and add only the values where the bit is 1.</p>
-        <div class="place-values"><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span></div>
-        <div class="example">
-          <div class="example-bits"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span></div>
-          <div class="example-equation">16 + 4 + 1 = <strong>21</strong></div>
-          <div class="example-caption">Example: 10101 in binary is 21.</div>
-        </div>
-
-        <div class="task-block">
-          <div class="task-title"><span class="task-index">A</span><div><h3>Decode the first signal</h3><p>Which binary code represents the number <strong>14</strong>?</p></div></div>
-          <div class="answer-row"><label class="sr-only" for="answer14">Binary code for 14</label><input id="answer14" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0 0 0 0 0" aria-describedby="feedback14"><button class="check-button" id="check14">CHECK</button></div>
-          <p class="feedback" id="feedback14" aria-live="polite"></p>
-        </div>
-        <div class="task-block">
-          <div class="task-title"><span class="task-index">B</span><div><h3>Decode the second signal</h3><p>Which binary code represents the number <strong>17</strong>?</p></div></div>
-          <div class="answer-row"><label class="sr-only" for="answer17">Binary code for 17</label><input id="answer17" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0 0 0 0 0" aria-describedby="feedback17"><button class="check-button" id="check17">CHECK</button></div>
-          <p class="feedback" id="feedback17" aria-live="polite"></p>
-        </div>
-        <div class="unlock-panel" id="unlockPanel" hidden>
-          <div><span class="unlock-kicker">SIGNAL RESTORED</span><h3>Well done, team!</h3><p>You have recovered the first part of the communication system. The next mission is now available.</p></div>
-          <a class="next-button" href="stations/station-2.html">NEXT MISSION <span>↗</span></a>
-        </div>
-        <div class="progress-wrap"><div class="progress-label"><span>MISSION PROGRESS</span><span id="progressText">0 / 2 SIGNALS DECODED</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
-      </section>
+    <section class="landing-pillars">
+      <div><span class="pillar-icon">⌘</span><b>CODE</b><small>Think logically</small></div>
+      <div><span class="pillar-icon">⚙</span><b>CREATE</b><small>Build and experiment</small></div>
+      <div><span class="pillar-icon">◉</span><b>COMMUNICATE</b><small>English & French</small></div>
+      <div><span class="pillar-icon">↗</span><b>COLLABORATE</b><small>Learn together</small></div>
     </section>
-    <footer><span>ROBO LINGUA · LOST IN TRANSLATION</span><span>THINK · DECODE · CREATE</span></footer>
+    <footer><span>ROBOLENGUA · VIELHA 2027</span><span>THINK · CODE · CONNECT</span></footer>
   </main>
 </body>
 </html>
