@@ -47,4 +47,19 @@
       input.value = input.value.replace(/[^01]/g, "").slice(0, 5);
     });
   });
+
+  if (alreadyComplete) {
+    Object.keys(solutions).forEach(inputId => {
+      completed.add(inputId);
+      const input = document.getElementById(inputId);
+      const button = document.getElementById(inputId === "answer14" ? "check14" : "check17");
+      const feedback = document.getElementById(inputId === "answer14" ? "feedback14" : "feedback17");
+      input.disabled = true;
+      button.disabled = true;
+      button.textContent = "SOLVED ✓";
+      feedback.textContent = "This signal was already decoded on this device.";
+      feedback.classList.add("success");
+    });
+    updateProgress();
+  }
 })();
