@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10172a">
-<meta name="description" content="Robolengua Mission 2 — decode binary numbers into letters and discover your team identity.">
+<meta name="description" content="Robolengua Mission 2 — convert binary codes into numbers and letters to discover your team name.">
 <title>Robolengua | Mission 2 · Team Decoder</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +11,17 @@
 <style>
 .mission-intro{max-width:780px;padding:58px 0 30px}.mission-intro h1{font-size:clamp(43px,7vw,76px)}.mission-intro h1 span{color:var(--cyan)}
 .decoder-guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}.guide-card{background:#101b30;border:1px solid var(--line);border-radius:10px;padding:17px}.guide-card b{display:block;color:var(--cyan);font:11px var(--mono);letter-spacing:.1em;margin-bottom:8px}.guide-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.guide-example{font:13px var(--mono);color:var(--lime);margin-top:9px}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.team-card{background:linear-gradient(145deg,#17233b,#10182b);border:1px solid var(--line);border-top:3px solid var(--team);border-radius:12px;padding:20px;min-width:0}.team-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.team-color,.team-id{font:10px var(--mono);letter-spacing:.12em;color:var(--team)}.team-id{color:#71819d}.team-code{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.letter-code{display:grid;gap:5px;text-align:center;min-width:0}.binary{font:clamp(11px,1.3vw,15px) var(--mono);color:var(--text);background:#0b1426;border:1px solid #33425e;border-radius:6px;padding:10px 2px}.arrow{font:12px var(--mono);color:var(--team)}.number-input{width:100%;min-width:0;text-align:center;background:#0b1426;border:1px solid #40516e;border-radius:6px;color:var(--text);padding:9px 2px;font:14px var(--mono);outline:none}.number-input:focus{border-color:var(--team)}.number-input:disabled{opacity:.65}.team-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.decode-button{background:var(--team);color:#091321;border:0;border-radius:6px;padding:11px 13px;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.decode-button:disabled{opacity:.55;cursor:default}.team-feedback{font-size:11px;color:var(--red)}.team-feedback.good{color:var(--lime)}.team-reveal{margin-top:15px;padding:13px;border:1px solid var(--team);border-radius:7px;background:#ffffff08}.team-reveal span{display:block;color:var(--team);font:9px var(--mono);letter-spacing:.12em}.team-reveal strong{display:block;font-size:30px;letter-spacing:.14em;margin-top:5px}.team-reveal[hidden]{display:none}.mission-bottom{margin:28px 0 0;padding:18px;border:1px solid var(--line);border-radius:10px;background:#101b30;color:var(--muted);font-size:13px;line-height:1.6}.mission-bottom strong{color:var(--text)}
-@media(max-width:720px){.team-grid{grid-template-columns:1fr}.decoder-guide{grid-template-columns:1fr}.mission-intro{padding-top:40px}}
+.team-card{background:linear-gradient(145deg,#17233b,#10182b);border:1px solid var(--line);border-top:3px solid var(--team);border-radius:12px;padding:22px;max-width:850px;margin:0 auto}.team-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.team-color,.team-id{font:10px var(--mono);letter-spacing:.12em;color:var(--team)}.team-id{color:#71819d}
+.team-code{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.letter-code{display:grid;gap:9px;text-align:center;min-width:0}.binary{font:clamp(13px,1.7vw,18px) var(--mono);color:var(--text);background:#0b1426;border:1px solid #33425e;border-radius:6px;padding:13px 3px}.number-input{width:100%;min-width:0;text-align:center;background:#0b1426;border:1px solid #40516e;border-radius:6px;color:var(--text);padding:12px 3px;font:16px var(--mono);outline:none;appearance:textfield}.number-input::-webkit-inner-spin-button,.number-input::-webkit-outer-spin-button{appearance:none;margin:0}.number-input:focus,.team-name-input:focus{border-color:var(--team)}.number-input:disabled{opacity:.65}
+.team-action{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.decode-button{background:var(--team);color:#091321;border:0;border-radius:6px;padding:12px 16px;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.decode-button:disabled{opacity:.55;cursor:default}.team-feedback{font-size:12px;color:var(--red)}.team-feedback.good{color:var(--lime)}
+.alphabet-stage{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}.alphabet-stage[hidden],.name-stage[hidden],.team-complete[hidden],#accessDenied[hidden]{display:none}
+.alphabet-stage h3,.name-stage h3{margin:0 0 8px;font-size:19px}.stage-copy{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 16px}
+.alphabet-key{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}.alphabet-cell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;background:#0b1426;border:1px solid #33425e;border-radius:6px}.alphabet-cell b{font:13px var(--mono);color:var(--cyan)}.alphabet-cell span{font:10px var(--mono);color:#c3cee0}
+.name-stage{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.name-entry{display:flex;gap:10px;max-width:480px}.team-name-input{flex:1;min-width:0;background:#0b1426;border:1px solid #40516e;border-radius:6px;color:var(--text);padding:13px 14px;font:15px var(--mono);text-transform:uppercase;outline:none}.name-feedback{min-height:18px;margin-top:9px;font-size:12px;color:var(--red)}.name-feedback.good{color:var(--lime)}
+.team-complete{margin-top:22px;padding:19px;border:1px solid var(--team);border-radius:9px;background:#ffffff08}.complete-kicker{display:block;color:var(--team);font:10px var(--mono);letter-spacing:.12em}.team-complete h3{font-size:25px;letter-spacing:.12em;margin:8px 0}.team-complete p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}.teacher-reminder{margin-top:13px;padding:13px;border-left:3px solid var(--lime);background:#bdf36d0d;color:#dce8d1;font-size:13px;line-height:1.55}
+.access-denied{max-width:760px;margin:0 auto;padding:22px;border:1px solid var(--line);border-radius:10px;background:#101b30;color:var(--muted);line-height:1.6}
+@media(max-width:720px){.decoder-guide{grid-template-columns:1fr}.mission-intro{padding-top:40px}.team-code{gap:6px}.alphabet-key{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:420px){.team-card{padding:14px}.binary{font-size:12px;padding:10px 1px}.number-input{font-size:14px;padding:10px 1px}.name-entry{flex-direction:column}.name-entry .decode-button{min-height:42px}}
 </style>
 </head>
 <body>
@@ -21,103 +30,132 @@
 <section class="mission-intro">
 <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#002</span></div>
 <h1>FIND YOUR<br><span>TEAM IDENTITY.</span></h1>
-<p class="hero-copy">The binary signals contain numbers. Each number represents a letter. Decode all five signals to discover your team's name.</p>
+<p class="hero-copy">The binary signals contain numbers. First, convert each binary code into a number. Then use the alphabet key to discover the letters and reveal your team's name.</p>
 <div class="hero-meta"><span>MISSION 02</span><span>·</span><span>BINARY → NUMBER → LETTER</span><span>·</span><span>TEAM IDENTITY</span></div>
 </section>
 <section class="work-card">
-<div class="section-heading"><div><div class="card-label">DECODING INSTRUCTIONS</div><h2>From binary to letters</h2></div><span class="station-number">02<span>/03</span></span></div>
+<div class="section-heading"><div><div class="card-label">STEP 1 · BINARY TO NUMBER</div><h2>Decode the five signals</h2></div><span class="station-number">02<span>/03</span></span></div>
 <div class="decoder-guide">
-<div class="guide-card"><b>STEP 1 · BINARY TO NUMBER</b><p>Use the place values <strong>16, 8, 4, 2, 1</strong>. Add the values wherever the binary digit is 1.</p><div class="guide-example">01001 = 8 + 1 = 9</div></div>
-<div class="guide-card"><b>STEP 2 · NUMBER TO LETTER</b><p>Use the alphabet position: A = 1, B = 2, C = 3 … Z = 26.</p><div class="guide-example">9 = I &nbsp; · &nbsp; 16 = P</div></div>
+<div class="guide-card"><b>HOW TO CONVERT</b><p>Use the place values <strong>16, 8, 4, 2, 1</strong>. Add the values wherever the binary digit is 1.</p><div class="guide-example">01001 = 8 + 1 = 9</div></div>
+<div class="guide-card"><b>YOUR TASK</b><p>Write the number represented by each binary code in the empty field below it. When all five are correct, you will unlock the alphabet key.</p></div>
 </div>
-<p class="muted">Enter the number represented by each binary code. When all five numbers are correct, the team name will be revealed.</p>
 </section>
-<section class="team-grid" id="teamGrid" aria-label="Team identity decoding challenges">
-<article class="team-card" style="--team:#55aaf3" data-team="PIXEL">
-<div class="team-top"><span class="team-color">BLUE TEAM</span><span class="team-id">TEAM 01</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">10000</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-0">Number for binary code 10000</label><input id="PIXEL-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10000 to a number"></div><div class="letter-code"><span class="binary">01001</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-1">Number for binary code 01001</label><input id="PIXEL-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01001 to a number"></div><div class="letter-code"><span class="binary">11000</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-2">Number for binary code 11000</label><input id="PIXEL-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 11000 to a number"></div><div class="letter-code"><span class="binary">00101</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-3">Number for binary code 00101</label><input id="PIXEL-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00101 to a number"></div><div class="letter-code"><span class="binary">01100</span><span class="arrow">↓</span><label class="sr-only" for="PIXEL-4">Number for binary code 01100</label><input id="PIXEL-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01100 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="PIXEL">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-PIXEL" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-PIXEL" hidden><span>TEAM IDENTITY RECOVERED</span><strong>PIXEL</strong></div>
-</article>
-<article class="team-card" style="--team:#55aaf3" data-team="ROBOT">
-<div class="team-top"><span class="team-color">BLUE TEAM</span><span class="team-id">TEAM 02</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">10010</span><span class="arrow">↓</span><label class="sr-only" for="ROBOT-0">Number for binary code 10010</label><input id="ROBOT-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10010 to a number"></div><div class="letter-code"><span class="binary">01111</span><span class="arrow">↓</span><label class="sr-only" for="ROBOT-1">Number for binary code 01111</label><input id="ROBOT-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01111 to a number"></div><div class="letter-code"><span class="binary">00010</span><span class="arrow">↓</span><label class="sr-only" for="ROBOT-2">Number for binary code 00010</label><input id="ROBOT-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00010 to a number"></div><div class="letter-code"><span class="binary">01111</span><span class="arrow">↓</span><label class="sr-only" for="ROBOT-3">Number for binary code 01111</label><input id="ROBOT-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01111 to a number"></div><div class="letter-code"><span class="binary">10100</span><span class="arrow">↓</span><label class="sr-only" for="ROBOT-4">Number for binary code 10100</label><input id="ROBOT-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10100 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="ROBOT">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-ROBOT" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-ROBOT" hidden><span>TEAM IDENTITY RECOVERED</span><strong>ROBOT</strong></div>
-</article>
-<article class="team-card" style="--team:#67d5a5" data-team="DEBUG">
-<div class="team-top"><span class="team-color">GREEN TEAM</span><span class="team-id">TEAM 03</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">00100</span><span class="arrow">↓</span><label class="sr-only" for="DEBUG-0">Number for binary code 00100</label><input id="DEBUG-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00100 to a number"></div><div class="letter-code"><span class="binary">00101</span><span class="arrow">↓</span><label class="sr-only" for="DEBUG-1">Number for binary code 00101</label><input id="DEBUG-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00101 to a number"></div><div class="letter-code"><span class="binary">00010</span><span class="arrow">↓</span><label class="sr-only" for="DEBUG-2">Number for binary code 00010</label><input id="DEBUG-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00010 to a number"></div><div class="letter-code"><span class="binary">10101</span><span class="arrow">↓</span><label class="sr-only" for="DEBUG-3">Number for binary code 10101</label><input id="DEBUG-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10101 to a number"></div><div class="letter-code"><span class="binary">00111</span><span class="arrow">↓</span><label class="sr-only" for="DEBUG-4">Number for binary code 00111</label><input id="DEBUG-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00111 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="DEBUG">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-DEBUG" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-DEBUG" hidden><span>TEAM IDENTITY RECOVERED</span><strong>DEBUG</strong></div>
-</article>
-<article class="team-card" style="--team:#67d5a5" data-team="CODES">
-<div class="team-top"><span class="team-color">GREEN TEAM</span><span class="team-id">TEAM 04</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">00011</span><span class="arrow">↓</span><label class="sr-only" for="CODES-0">Number for binary code 00011</label><input id="CODES-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00011 to a number"></div><div class="letter-code"><span class="binary">01111</span><span class="arrow">↓</span><label class="sr-only" for="CODES-1">Number for binary code 01111</label><input id="CODES-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01111 to a number"></div><div class="letter-code"><span class="binary">00100</span><span class="arrow">↓</span><label class="sr-only" for="CODES-2">Number for binary code 00100</label><input id="CODES-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00100 to a number"></div><div class="letter-code"><span class="binary">00101</span><span class="arrow">↓</span><label class="sr-only" for="CODES-3">Number for binary code 00101</label><input id="CODES-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00101 to a number"></div><div class="letter-code"><span class="binary">10011</span><span class="arrow">↓</span><label class="sr-only" for="CODES-4">Number for binary code 10011</label><input id="CODES-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10011 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="CODES">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-CODES" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-CODES" hidden><span>TEAM IDENTITY RECOVERED</span><strong>CODES</strong></div>
-</article>
-<article class="team-card" style="--team:#f3a64b" data-team="LOGIC">
-<div class="team-top"><span class="team-color">ORANGE TEAM</span><span class="team-id">TEAM 05</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">01100</span><span class="arrow">↓</span><label class="sr-only" for="LOGIC-0">Number for binary code 01100</label><input id="LOGIC-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01100 to a number"></div><div class="letter-code"><span class="binary">01111</span><span class="arrow">↓</span><label class="sr-only" for="LOGIC-1">Number for binary code 01111</label><input id="LOGIC-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01111 to a number"></div><div class="letter-code"><span class="binary">00111</span><span class="arrow">↓</span><label class="sr-only" for="LOGIC-2">Number for binary code 00111</label><input id="LOGIC-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00111 to a number"></div><div class="letter-code"><span class="binary">01001</span><span class="arrow">↓</span><label class="sr-only" for="LOGIC-3">Number for binary code 01001</label><input id="LOGIC-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01001 to a number"></div><div class="letter-code"><span class="binary">00011</span><span class="arrow">↓</span><label class="sr-only" for="LOGIC-4">Number for binary code 00011</label><input id="LOGIC-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 00011 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="LOGIC">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-LOGIC" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-LOGIC" hidden><span>TEAM IDENTITY RECOVERED</span><strong>LOGIC</strong></div>
-</article>
-<article class="team-card" style="--team:#f3a64b" data-team="INPUT">
-<div class="team-top"><span class="team-color">ORANGE TEAM</span><span class="team-id">TEAM 06</span></div>
-<div class="team-code"><div class="letter-code"><span class="binary">01001</span><span class="arrow">↓</span><label class="sr-only" for="INPUT-0">Number for binary code 01001</label><input id="INPUT-0" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01001 to a number"></div><div class="letter-code"><span class="binary">01110</span><span class="arrow">↓</span><label class="sr-only" for="INPUT-1">Number for binary code 01110</label><input id="INPUT-1" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 01110 to a number"></div><div class="letter-code"><span class="binary">10000</span><span class="arrow">↓</span><label class="sr-only" for="INPUT-2">Number for binary code 10000</label><input id="INPUT-2" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10000 to a number"></div><div class="letter-code"><span class="binary">10101</span><span class="arrow">↓</span><label class="sr-only" for="INPUT-3">Number for binary code 10101</label><input id="INPUT-3" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10101 to a number"></div><div class="letter-code"><span class="binary">10100</span><span class="arrow">↓</span><label class="sr-only" for="INPUT-4">Number for binary code 10100</label><input id="INPUT-4" class="number-input" type="number" min="1" max="26" inputmode="numeric" placeholder="?" aria-label="Convert 10100 to a number"></div></div>
-<div class="team-action"><button class="decode-button" data-decode="INPUT">DECODE TEAM NAME</button><span class="team-feedback" id="feedback-INPUT" aria-live="polite"></span></div>
-<div class="team-reveal" id="reveal-INPUT" hidden><span>TEAM IDENTITY RECOVERED</span><strong>INPUT</strong></div>
-</article>
+<section class="team-card" id="teamCard" style="--team:#69e4dc" hidden>
+<div class="team-top"><span class="team-color" id="teamColour">TEAM</span><span class="team-id">MISSION 02 · TEAM DECODER</span></div>
+<div class="team-code" id="teamCode"></div>
+<div class="team-action"><button class="decode-button" id="checkNumbers">CONFIRM NUMBERS</button><span class="team-feedback" id="numberFeedback" aria-live="polite"></span></div>
+
+<section class="alphabet-stage" id="alphabetStage" hidden>
+<h3>STEP 2 · THE ALPHABET KEY</h3>
+<p class="stage-copy">Every letter has a number. Find each number in the key and write down its matching letter. The full alphabet is shown below.</p>
+<div class="alphabet-key" id="alphabetKey"></div>
 </section>
-<div class="mission-bottom" id="teacherHandoff"><strong>MISSION 2 COMPLETE?</strong> Show your recovered team name to your teacher. They will check your result and give you the access code for the next mission. Do not move to another mission without your teacher's instruction.</div>
-<div class="mission-bottom" id="accessDenied" hidden><strong>ACCESS NOT AUTHORISED.</strong> Return to Mission 1 and enter the individual access code given to your team by the teacher.</div>
+
+<section class="name-stage" id="nameStage" hidden>
+<h3>STEP 3 · ENTER YOUR TEAM NAME</h3>
+<p class="stage-copy">Use the letters you have decoded to write your team's name. Check the spelling before confirming.</p>
+<div class="name-entry"><label class="sr-only" for="teamNameInput">Your team name</label><input id="teamNameInput" class="team-name-input" type="text" maxlength="5" autocomplete="off" placeholder="YOUR TEAM NAME"><button class="decode-button" id="checkTeamName">CONFIRM NAME</button></div>
+<p class="name-feedback" id="nameFeedback" aria-live="polite"></p>
+</section>
+
+<section class="team-complete" id="teamComplete" hidden>
+<span class="complete-kicker">TEAM IDENTITY RECOVERED</span>
+<h3 id="completedTeamName"></h3>
+<p>Your team name has been decoded successfully.</p>
+<div class="teacher-reminder">MISSION 2 COMPLETE. Go to your teacher and show them your team name. The teacher will check your result and give you the next access code for Mission 3.</div>
+</section>
+</section>
+<div class="access-denied" id="accessDenied" hidden><strong>ACCESS NOT AUTHORISED.</strong><br>Return to Mission 1 and enter the individual access code given to your team by the teacher.</div>
 <footer><span>ROBOLENGUA · VIELHA 2027</span><span>THINK · DECODE · CONNECT</span></footer>
 </main>
 <script>
 const authorisedTeams = {
- "PIXEL":"HELLO27","ROBOT":"BONJOUR27","DEBUG":"CIRCUIT27",
- "CODES":"ROBOTICS27","LOGIC":"CREATE27","INPUT":"PARLE27"
+ "PIXEL":{code:"HELLO27",colour:"BLUE TEAM",hex:"#55aaf3",binary:["10000","01001","11000","00101","01100"]},
+ "ROBOT":{code:"BONJOUR27",colour:"BLUE TEAM",hex:"#55aaf3",binary:["10010","01111","00010","01111","10100"]},
+ "DEBUG":{code:"CIRCUIT27",colour:"GREEN TEAM",hex:"#67d5a5",binary:["00100","00101","00010","10101","00111"]},
+ "CODES":{code:"ROBOTICS27",colour:"GREEN TEAM",hex:"#67d5a5",binary:["00011","01111","00100","00101","10011"]},
+ "LOGIC":{code:"CREATE27",colour:"ORANGE TEAM",hex:"#f3a64b",binary:["01100","01111","00111","01001","00011"]},
+ "INPUT":{code:"PARLE27",colour:"ORANGE TEAM",hex:"#f3a64b",binary:["01001","01110","10000","10101","10100"]}
 };
-const params = new URLSearchParams(window.location.search);
-const team = (params.get("team") || "").toUpperCase();
-const access = (params.get("access") || "").toUpperCase();
-const authorised = authorisedTeams[team] && authorisedTeams[team] === access;
-const teamGrid = document.getElementById("teamGrid");
-if (!authorised) {
- teamGrid.hidden = true;
- document.getElementById("accessDenied").hidden = false;
- document.getElementById("teacherHandoff").hidden = true;
-} else {
- document.querySelectorAll(".team-card").forEach(card => {
-   if (card.dataset.team !== team) card.remove();
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const alphabetValues=alphabet.map((letter,index)=>index+1);
+const params=new URLSearchParams(window.location.search);
+const team=(params.get("team")||"").toUpperCase();
+const access=(params.get("access")||"").toUpperCase();
+const config=authorisedTeams[team];
+const authorised=!!config && config.code===access;
+const teamCard=document.getElementById("teamCard");
+const denied=document.getElementById("accessDenied");
+
+if(!authorised){
+ denied.hidden=false;
+}else{
+ teamCard.hidden=false;
+ teamCard.style.setProperty("--team",config.hex);
+ document.getElementById("teamColour").textContent=config.colour;
+ const codeContainer=document.getElementById("teamCode");
+ config.binary.forEach((binary,index)=>{
+  const cell=document.createElement("div");
+  cell.className="letter-code";
+  cell.innerHTML='<span class="binary">'+binary+'</span><label class="sr-only" for="number-'+index+'">Number represented by '+binary+'</label><input class="number-input" id="number-'+index+'" type="number" min="0" max="31" step="1" inputmode="numeric" placeholder="" aria-label="Write the number represented by '+binary+'">';
+  codeContainer.appendChild(cell);
  });
-}
-const teamSolutions = {
- "PIXEL":[16,9,24,5,12],"ROBOT":[18,15,2,15,20],"DEBUG":[4,5,2,21,7],
- "CODES":[3,15,4,5,19],"LOGIC":[12,15,7,9,3],"INPUT":[9,14,16,21,20]
-};
-if (authorised) {
- const button = document.querySelector('[data-decode="'+team+'"]');
- button.addEventListener("click",()=>{
-   const values=teamSolutions[team];
-   const inputs=values.map((_,i)=>document.getElementById(team+"-"+i));
-   const feedback=document.getElementById("feedback-"+team);
-   const valid=inputs.every((input,i)=>input.value.trim()!=="" && Number(input.value)===values[i]);
-   if(!valid){feedback.textContent="Not quite. Check each binary conversion and try again.";feedback.classList.remove("good");return;}
-   feedback.textContent="All five numbers are correct!";feedback.classList.add("good");
-   inputs.forEach(input=>input.disabled=true);
-   button.disabled=true;button.textContent="IDENTITY FOUND ✓";
-   document.getElementById("reveal-"+team).hidden=false;
-   localStorage.setItem("roboLinguaTeam-"+team,"complete");
+ const alphabetKey=document.getElementById("alphabetKey");
+ alphabet.forEach((letter,index)=>{
+  const cell=document.createElement("div");
+  cell.className="alphabet-cell";
+  cell.innerHTML='<b>'+letter+'</b><span>'+(index+1)+'</span>';
+  alphabetKey.appendChild(cell);
  });
- if(localStorage.getItem("roboLinguaTeam-"+team)==="complete"){
-   const values=teamSolutions[team];
-   values.forEach((value,i)=>{const input=document.getElementById(team+"-"+i);input.value=value;input.disabled=true;});
-   button.disabled=true;button.textContent="IDENTITY FOUND ✓";
-   const feedback=document.getElementById("feedback-"+team);
-   feedback.textContent="Identity already recovered on this device.";feedback.classList.add("good");
-   document.getElementById("reveal-"+team).hidden=false;
+ const numberSolutions=config.binary.map(binary=>parseInt(binary,2));
+ const checkNumbers=document.getElementById("checkNumbers");
+ const numberFeedback=document.getElementById("numberFeedback");
+ const alphabetStage=document.getElementById("alphabetStage");
+ const nameStage=document.getElementById("nameStage");
+ const nameInput=document.getElementById("teamNameInput");
+ const nameFeedback=document.getElementById("nameFeedback");
+ const teamComplete=document.getElementById("teamComplete");
+
+ function unlockAlphabet(){
+  alphabetStage.hidden=false;
+  nameStage.hidden=false;
+  checkNumbers.disabled=true;
+  checkNumbers.textContent="NUMBERS CONFIRMED ✓";
+  numberFeedback.textContent="Correct! The alphabet key is now available.";
+  numberFeedback.classList.add("good");
+  document.querySelectorAll(".number-input").forEach(input=>input.disabled=true);
+  localStorage.setItem("roboLinguaMission2Numbers-"+team,"complete");
+ }
+ checkNumbers.addEventListener("click",()=>{
+  const inputs=numberSolutions.map((_,index)=>document.getElementById("number-"+index));
+  const allFilled=inputs.every(input=>input.value.trim()!=="");
+  if(!allFilled){numberFeedback.textContent="Complete all five number fields before confirming.";numberFeedback.classList.remove("good");return;}
+  const correct=inputs.every((input,index)=>Number(input.value)===numberSolutions[index]);
+  if(!correct){numberFeedback.textContent="Some numbers are incorrect. Check the binary place values and try again.";numberFeedback.classList.remove("good");return;}
+  unlockAlphabet();
+ });
+ nameInput.addEventListener("keydown",event=>{if(event.key==="Enter")document.getElementById("checkTeamName").click();});
+ document.getElementById("checkTeamName").addEventListener("click",()=>{
+  const answer=nameInput.value.trim().toUpperCase();
+  nameFeedback.classList.remove("good");
+  if(answer!==team){nameFeedback.textContent="That is not the correct team name yet. Use the alphabet key and check each letter.";return;}
+  nameFeedback.textContent="Correct team name!";
+  nameFeedback.classList.add("good");
+  nameInput.disabled=true;
+  document.getElementById("checkTeamName").disabled=true;
+  document.getElementById("completedTeamName").textContent=team;
+  teamComplete.hidden=false;
+  localStorage.setItem("roboLinguaMission2Name-"+team,"complete");
+ });
+ if(localStorage.getItem("roboLinguaMission2Numbers-"+team)==="complete"){
+  numberSolutions.forEach((value,index)=>{const input=document.getElementById("number-"+index);input.value=value;input.disabled=true;});
+  unlockAlphabet();
+ }
+ if(localStorage.getItem("roboLinguaMission2Name-"+team)==="complete"){
+  nameInput.value=team;nameInput.disabled=true;
+  document.getElementById("checkTeamName").disabled=true;
+  nameFeedback.textContent="Team name already confirmed on this device.";nameFeedback.classList.add("good");
+  document.getElementById("completedTeamName").textContent=team;teamComplete.hidden=false;
  }
 }
 </script>
