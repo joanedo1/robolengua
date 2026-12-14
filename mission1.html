@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="ROBOLENGUA — Lost in Translation. A language, coding and robotics challenge.">
+  <title>ROBOLENGUA | Mission 1</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><a class="brand" href="index.html"><span class="brand-mark">R</span> ROBOLENGUA</a><span class="topbar-tag">LANGUAGE × CODE × ROBOTICS</span></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#001</span></div>
+      <h1>LOST IN<br><span>TRANSLATION.</span></h1>
+      <p class="hero-copy">A communication failure has left our robot unable to understand the world. Your team must recover its language system — one challenge at a time.</p>
+      <div class="hero-meta"><span>MISSION 01</span><span>·</span><span>BINARY SECRET DECODER</span><span>·</span><span>TEAMWORK REQUIRED</span></div>
+    </section>
+
+    <section class="mission-grid">
+      <aside class="mission-card">
+        <div class="card-label">INCOMING TRANSMISSION</div>
+        <div class="robot-face" aria-hidden="true"><div class="robot-eyes"><i></i><i></i></div><div class="robot-mouth"></div></div>
+        <h2>Can you hear me?</h2>
+        <p class="muted">My language processor has crashed. I can only read signals made of <strong>0</strong> and <strong>1</strong>.</p>
+        <div class="signal-line"><span>01001001</span><span class="signal-status">SIGNAL WEAK</span></div>
+        <div class="card-foot">ROBOT ID: RL-01 / STATUS: RECOVERY MODE</div>
+      </aside>
+
+      <section class="work-card">
+        <div class="section-heading"><div><div class="card-label">YOUR FIRST CHALLENGE</div><h2>Binary Secret Decoder</h2></div><span class="station-number">01<span>/03</span></span></div>
+        <p class="intro">Computers communicate using only two digits: <strong>0</strong> and <strong>1</strong>. This is called <strong>binary code</strong>.</p>
+        <div class="binary-key">
+          <div class="key-item"><span class="bit zero">0</span><div><b>OFF</b><small>Do not add the value.</small></div></div>
+          <div class="key-item"><span class="bit one">1</span><div><b>ON</b><small>Add the value.</small></div></div>
+        </div>
+        <h3>How does it work?</h3>
+        <p class="muted">Each position has a value. From left to right, the values are <strong>16, 8, 4, 2, 1</strong>. Read each bit and add only the values where the bit is 1.</p>
+        <div class="place-values"><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span></div>
+        <div class="example">
+          <div class="example-bits"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span></div>
+          <div class="example-equation">16 + 4 + 1 = <strong>21</strong></div>
+          <div class="example-caption">Example: 10101 in binary is 21.</div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-title"><span class="task-index">A</span><div><h3>Decode the first signal</h3><p>Which binary code represents the number <strong>14</strong>?</p></div></div>
+          <div class="answer-row"><label class="sr-only" for="answer14">Binary code for 14</label><input id="answer14" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0 0 0 0 0" aria-describedby="feedback14"><button class="check-button" id="check14">CHECK</button></div>
+          <p class="feedback" id="feedback14" aria-live="polite"></p>
+        </div>
+        <div class="task-block">
+          <div class="task-title"><span class="task-index">B</span><div><h3>Decode the second signal</h3><p>Which binary code represents the number <strong>17</strong>?</p></div></div>
+          <div class="answer-row"><label class="sr-only" for="answer17">Binary code for 17</label><input id="answer17" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0 0 0 0 0" aria-describedby="feedback17"><button class="check-button" id="check17">CHECK</button></div>
+          <p class="feedback" id="feedback17" aria-live="polite"></p>
+        </div>
+        <div class="unlock-panel" id="unlockPanel" hidden>
+          <div><span class="unlock-kicker">SIGNAL RESTORED</span><h3>Well done, team!</h3><p>You have recovered the first part of the communication system. The next mission is now available.</p></div>
+          <a class="next-button" href="mission2.html">NEXT MISSION <span>↗</span></a>
+        </div>
+        <div class="progress-wrap"><div class="progress-label"><span>MISSION PROGRESS</span><span id="progressText">0 / 2 SIGNALS DECODED</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+      </section>
+    </section>
+    <footer><span>ROBOLENGUA · MISSION 01</span><span>THINK · DECODE · CREATE</span></footer>
+  </main>
+</body>
+</html>
