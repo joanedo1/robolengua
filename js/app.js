@@ -2,6 +2,14 @@
   const solutions = { answer14: "01110", answer17: "10001" };
   const completed = new Set();
   const alreadyComplete = localStorage.getItem("roboLinguaStation1") === "complete";
+  const accessCodes = {
+    HELLO27: "PIXEL",
+    BONJOUR27: "ROBOT",
+    CIRCUIT27: "DEBUG",
+    ROBOTICS27: "CODES",
+    CREATE27: "LOGIC",
+    PARLE27: "INPUT"
+  };
 
   function updateProgress() {
     const count = completed.size;
@@ -12,6 +20,24 @@
       localStorage.setItem("roboLinguaStation1", "complete");
     }
   }
+
+  const accessButton = document.getElementById("accessButton");
+  accessButton.addEventListener("click", () => {
+    const field = document.getElementById("teamAccessCode");
+    const feedback = document.getElementById("accessFeedback");
+    const code = field.value.trim().toUpperCase();
+    feedback.className = "feedback";
+    if (!accessCodes[code]) {
+      feedback.textContent = "Access code not recognised. Ask your teacher to check your card.";
+      feedback.classList.add("error");
+      return;
+    }
+    const team = accessCodes[code];
+    window.location.href = "mission2.html?team=" + encodeURIComponent(team) + "&access=" + encodeURIComponent(code);
+  });
+  document.getElementById("teamAccessCode").addEventListener("keydown", event => {
+    if (event.key === "Enter") accessButton.click();
+  });
 
   Object.entries(solutions).forEach(([inputId, solution]) => {
     const button = document.getElementById(inputId === "answer14" ? "check14" : "check17");
