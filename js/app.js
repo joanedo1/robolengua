@@ -1,6 +1,7 @@
 (() => {
   const solutions = { answer14: "01110", answer17: "10001" };
   const completed = new Set();
+  const alreadyComplete = localStorage.getItem("roboLinguaStation1") === "complete";
 
   function updateProgress() {
     const count = completed.size;
