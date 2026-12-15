@@ -64,7 +64,7 @@
 <p class="panel-copy">This is your team's seven-letter word. Convert each letter into its alphabet number (A = 1, B = 2 … Z = 26), then convert that number into a five-bit binary code.</p>
 <div class="word-reveal" id="wordReveal" aria-label="Your team's seven-letter word"></div>
 <div class="decoder-guide">
-<div class="guide-card"><b>LETTER → NUMBER</b><p>Use the alphabet order. For example, C is the third letter, so C = 3.</p><div class="guide-example">A = 1 · B = 2 · C = 3</div></div>
+<div class="guide-card"><b>LETTER → NUMBER</b><p>Count each letter’s position in the alphabet, starting from A. Record the number for every letter before converting it to binary.</p></div>
 <div class="guide-card"><b>NUMBER → BINARY</b><p>Use the place values <strong>16, 8, 4, 2, 1</strong>. Add the values wherever the binary digit is 1. Always write five digits.</p><div class="guide-example">3 = 00011 · 9 = 01001</div></div>
 </div>
 </section>
@@ -125,7 +125,6 @@ function unlock(teamConfig){
  grid.innerHTML="";
  expectedCodes=config.word.split("").map(letter=>toFiveBit(letter.charCodeAt(0)-64));
  config.word.split("").forEach((letter,index)=>{
-  const value=letter.charCodeAt(0)-64;
   const card=document.createElement("div");
   card.className="letter-card";
   card.id="letterCard-"+index;
