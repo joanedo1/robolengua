@@ -137,11 +137,17 @@ function unlock(teamConfig){
   const reveal=document.getElementById("hint-"+index);
   const show=()=>reveal.classList.add("visible");
   const hide=()=>reveal.classList.remove("visible");
-  button.addEventListener("pointerdown",event=>{event.preventDefault();show();});
-  ["pointerup","pointerleave","pointercancel","blur"].forEach(type=>button.addEventListener(type,hide));
-  button.addEventListener("keydown",event=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();show();}});
-  button.addEventListener("keyup",event=>{if(event.key===" "||event.key==="Enter")hide();});
-  button.addEventListener("click",event=>event.preventDefault());
+  button.addEventListener("pointerdown",event=>{
+   show();
+   if(button.setPointerCapture) button.setPointerCapture(event.pointerId);
+  });
+  ["pointerup","pointercancel","lostpointercapture","blur"].forEach(type=>button.addEventListener(type,hide));
+  button.addEventListener("keydown",event=>{
+   if((event.key===" "||event.key==="Enter")&&!event.repeat){event.preventDefault();show();}
+  });
+  button.addEventListener("keyup",event=>{
+   if(event.key===" "||event.key==="Enter")hide();
+  });
   const mapping=config.word.split("").map(char=>char+" = "+(char.charCodeAt(0)-64)).join(" · ");
   reveal.textContent="LETTER VALUES: "+mapping;
  });
