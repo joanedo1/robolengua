@@ -19,7 +19,7 @@
 .letter-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .letter-card{min-width:0;padding:13px 9px;background:#0b1426;border:1px solid var(--line);border-radius:8px;text-align:center}
 .letter-card h3{margin:0 0 9px;font:23px var(--mono);color:var(--cyan)}
-.letter-card .value{font:11px var(--mono);color:var(--muted);margin-bottom:10px}
+.hint-button{display:none;width:100%;margin-top:8px;padding:9px 3px;background:#253653;border:1px solid #617694;border-radius:5px;color:#e5efff;font:700 9px var(--mono);letter-spacing:.08em;cursor:pointer}.hint-button.available{display:block}.hint-button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.hint-reveal{display:none;margin-top:8px;padding:9px 6px;background:#1a2a3e;border:1px dashed var(--lime);border-radius:5px;color:#dce9d2;font:10px/1.7 var(--mono);overflow-wrap:anywhere}.hint-reveal.visible{display:block}
 .letter-card input{width:100%;min-width:0;text-align:center;background:#111d33;border:1px solid #40516e;border-radius:5px;padding:10px 2px;color:var(--text);font:13px var(--mono);letter-spacing:.08em;outline:none}
 .letter-card input:focus{border-color:var(--cyan)}.letter-card input:disabled{opacity:.7}
 .letter-status{font:9px var(--mono);min-height:13px;margin-top:8px;color:var(--red)}.letter-status.good{color:var(--lime)}
@@ -72,7 +72,7 @@
 <section class="panel">
 <div class="card-label">STEP 2 · ENCODE EACH LETTER</div>
 <h2>Build the seven binary codes</h2>
-<p class="panel-copy">Enter a five-bit binary code for each letter and validate it. You must validate all seven letters before transmitting the complete message.</p>
+<p class="panel-copy">Enter a five-bit binary code for each letter and validate it. You must validate all seven letters before transmitting the complete message. If you make three incorrect attempts on a letter, a HINT button will become available. Hold it down to reveal the numerical values briefly, and write them in your notes.</p>
 <div class="letter-grid" id="letterGrid"></div>
 <p class="feedback" id="letterFeedback" aria-live="polite"></p>
 <section class="final-stage" id="finalStage" hidden>
@@ -114,6 +114,7 @@ const accessPanel=document.getElementById("accessPanel");
 let config=null;
 let expectedCodes=[];
 const validated=new Array(7).fill(false);
+const failedAttempts=new Array(7).fill(0);
 function toFiveBit(number){return number.toString(2).padStart(5,"0");}
 function unlock(teamConfig){
  config=teamConfig;
@@ -128,10 +129,23 @@ function unlock(teamConfig){
   const card=document.createElement("div");
   card.className="letter-card";
   card.id="letterCard-"+index;
-  card.innerHTML='<h3>'+letter+'</h3><div class="value">NUMBER: '+value+'</div><label class="sr-only" for="binary-'+index+'">Five-bit binary code for letter '+letter+'</label><input id="binary-'+index+'" type="text" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="00000" aria-label="Binary code for letter '+letter+'"><button class="action validate-letter" type="button" style="width:100%;margin-top:8px;padding:10px 3px" data-index="'+index+'">CHECK</button><div class="letter-status" id="status-'+index+'" aria-live="polite"></div>';
+  card.innerHTML='<h3>'+letter+'</h3><label class="sr-only" for="binary-'+index+'">Five-bit binary code for letter '+letter+'</label><input id="binary-'+index+'" type="text" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="00000" aria-label="Binary code for letter '+letter+'"><button class="action validate-letter" type="button" style="width:100%;margin-top:8px;padding:10px 3px" data-index="'+index+'">CHECK</button><div class="letter-status" id="status-'+index+'" aria-live="polite"></div><button class="hint-button" id="hintButton-'+index+'" type="button">HOLD FOR HINT</button><div class="hint-reveal" id="hint-'+index+'" aria-live="polite"></div>';
   grid.appendChild(card);
  });
  grid.querySelectorAll(".validate-letter").forEach(button=>button.addEventListener("click",()=>validateLetter(Number(button.dataset.index))));
+ grid.querySelectorAll(".hint-button").forEach(button=>{
+  const index=Number(button.id.split("-")[1]);
+  const reveal=document.getElementById("hint-"+index);
+  const show=()=>reveal.classList.add("visible");
+  const hide=()=>reveal.classList.remove("visible");
+  button.addEventListener("pointerdown",event=>{event.preventDefault();show();});
+  ["pointerup","pointerleave","pointercancel","blur"].forEach(type=>button.addEventListener(type,hide));
+  button.addEventListener("keydown",event=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();show();}});
+  button.addEventListener("keyup",event=>{if(event.key===" "||event.key==="Enter")hide();});
+  button.addEventListener("click",event=>event.preventDefault());
+  const mapping=config.word.split("").map(char=>char+" = "+(char.charCodeAt(0)-64)).join(" · ");
+  reveal.textContent="LETTER VALUES: "+mapping;
+ });
 }
 function validateLetter(index){
  const input=document.getElementById("binary-"+index);
@@ -139,7 +153,14 @@ function validateLetter(index){
  const value=input.value.trim();
  status.classList.remove("good");
  if(!/^[01]{5}$/.test(value)){status.textContent="ENTER 5 BITS";return;}
- if(value!==expectedCodes[index]){status.textContent="TRY AGAIN";return;}
+ if(value!==expectedCodes[index]){
+  failedAttempts[index]++;
+  status.textContent="TRY AGAIN · "+failedAttempts[index]+" / 3";
+  if(failedAttempts[index]>=3){
+   document.getElementById("hintButton-"+index).classList.add("available");
+  }
+  return;
+ }
  validated[index]=true;
  input.disabled=true;
  document.querySelector('[data-index="'+index+'"]').disabled=true;
