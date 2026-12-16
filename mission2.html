@@ -172,6 +172,8 @@ if(!authorised){
   teamComplete.hidden=false;
   const reminder=teamComplete.querySelector(".teacher-reminder");
   if(reminder) reminder.textContent="TEST MODE · Mission 2 completed automatically. Open Mission 3 to continue testing.";
+  const missionLink=teamComplete.querySelector("a");
+  if(missionLink) missionLink.href="mission3.html?test=TEST27";
  }
 }
 </script>
