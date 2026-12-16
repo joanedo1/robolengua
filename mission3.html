@@ -514,7 +514,7 @@ if(isTestMode){
  document.querySelector("#successPanel > p").textContent="Missions 1, 2 and 3 have been marked as complete for testing. Enter a Scratch access code below to preview any challenge.";
  document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · You can preview any challenge using START27, NEXT27 or PLAY27 in this access field.";
 }
-document.getElementById("downloadCertificate").addEventListener("click",()=>{
+scratchResult.addEventListener("click",event=>{if(event.target.id!=="downloadCertificate")return;
  const teamField=document.getElementById("certificateTeamInput");
  const team=(config && config.team ? config.team : teamField.value).trim().toUpperCase();
  const feedback=document.getElementById("certificateFeedback");
@@ -545,7 +545,7 @@ document.getElementById("downloadCertificate").addEventListener("click",()=>{
  for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
  pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
  const blob=new Blob([pdf],{type:"application/pdf"});const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="ROBOLENGUA_"+team+"_PROGRAMMING_EXPERT.pdf";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const a=document.createElement("a");a.href=url;a.download="ROBOLENGUA_"+team+"_PROGRAMMING_EXPERT.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  feedback.textContent="Your team certificate has been downloaded.";feedback.classList.add("good");
 });
 document.getElementById("transmitButton").addEventListener("click",()=>{
