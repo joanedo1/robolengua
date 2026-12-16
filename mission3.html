@@ -59,6 +59,17 @@
 
 @media(max-width:760px){.mission-intro{padding-top:40px}.decoder-guide{grid-template-columns:1fr}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.panel{padding:17px}.access-form{flex-direction:column}.access-form .action{min-height:43px}.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.letter-card{padding:13px}.topbar-tag{font-size:8px}}
+
+/* Final certificate view: suppress any remaining Scratch embeds or launch links. */
+#scratchResult:has(#expertCertificatePanel:not([hidden])) .scratch-frame,
+#scratchResult:has(#expertCertificatePanel:not([hidden])) .scratch-open-link,
+#scratchResult:has(#expertCertificatePanel:not([hidden])) iframe {
+ display:none !important;
+}
+#scratchResult:has(#expertCertificatePanel:not([hidden])) #expertCertificatePanel {
+ width:100%;
+ box-sizing:border-box;
+}
 </style>
 \n<style>.test-mode-exit{margin-left:auto;margin-right:18px;padding:9px 12px;border:1px solid #f3a64b;border-radius:5px;background:#3a2a19;color:#ffd49a;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.test-mode-exit:hover{background:#53391f}@media(max-width:480px){.test-mode-exit{margin-right:8px;padding:7px 8px;font-size:8px}.topbar-tag{display:none}}</style>\n</head>
 <body>
