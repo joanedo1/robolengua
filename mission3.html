@@ -413,6 +413,38 @@ const scratchChallenges={
 </ul>
 <p class="scratch-note"><strong>IMPORTANT:</strong> You do not need <code>broadcast</code> blocks. Use click events and backdrop changes to control your characters.</p>
 <p><strong>Test your project:</strong> visit all three rooms and return to the lobby!</p>
+<div class="scratch-gate" data-next="EXPERT27" data-next-challenge="FINAL" style="margin-top:22px;padding:16px;border:1px solid #40516e;border-radius:8px;background:#0b1426">
+ <div class="card-label">FINAL TEACHER VALIDATION</div>
+ <p>Show your completed project to your teacher. Enter the final access code to unlock your team certificate.</p>
+ <form class="access-form challenge-gate-form">
+  <label class="sr-only">Final access code</label>
+  <input class="text-input challenge-gate-code" type="text" maxlength="12" autocomplete="off" placeholder="ENTER FINAL ACCESS CODE" required>
+  <button class="action challenge-gate-validate" type="submit">VALIDATE CODE</button>
+ </form>
+ <p class="feedback challenge-gate-feedback" aria-live="polite"></p>
+ <button class="action challenge-complete-button" type="button" disabled style="margin-top:10px;width:100%">MISSION COMPLETE! · CLAIM YOUR CERTIFICATE</button>
+</div>
+</section>
+<section class="success" id="expertCertificatePanel" hidden style="margin-top:20px;padding:26px;border-color:#72d7e8;background:linear-gradient(145deg,#172b43,#10182b);text-align:center">
+ <div class="complete-kicker" style="color:#72d7e8">ROBOLENGUA · VIELHA 2027</div>
+ <div style="font-size:42px;margin:12px 0">★</div>
+ <h2 style="color:#fff;font-size:clamp(28px,5vw,44px);margin:8px 0">CONGRATULATIONS!</h2>
+ <p style="font:700 16px var(--mono);letter-spacing:.1em;color:#bdf36d">ALL CHALLENGES COMPLETED</p>
+ <p style="color:#dbe6f5">Your team has completed the three Scratch challenges.</p>
+ <div style="margin:22px auto;padding:18px;border:1px solid #72d7e8;border-radius:9px;max-width:520px;background:#0b1426">
+  <div class="card-label">CERTIFIED TEAM</div>
+  <div id="expertTeamName" style="font:700 clamp(25px,5vw,38px) var(--mono);color:#72d7e8;letter-spacing:.12em;margin:10px 0">TEAM</div>
+  <div style="font:700 16px var(--mono);color:#bdf36d">PROGRAMMING EXPERT</div>
+  <p style="font-size:12px;color:#aabbd2;margin:12px 0 0">CODE · CREATE · COMMUNICATE · COLLABORATE</p>
+ </div>
+ <p style="color:#dbe6f5">Download your team's certificate and celebrate your achievement!</p>
+ <div id="certificateTeamEntry" hidden style="max-width:420px;margin:12px auto">
+  <label for="certificateTeamInput" style="display:block;text-align:left;font-size:12px;margin-bottom:6px">TEAM NAME</label>
+  <input class="text-input" id="certificateTeamInput" maxlength="24" placeholder="ENTER TEAM NAME">
+  <p class="feedback" id="certificateTeamFeedback" aria-live="polite"></p>
+ </div>
+ <button class="action" id="downloadCertificate" type="button" style="margin:12px auto;padding:15px 20px">DOWNLOAD TEAM CERTIFICATE · PDF</button>
+ <p class="feedback" id="certificateFeedback" aria-live="polite"></p>
 </section>
 <div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1452112315/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 3"></iframe></div>
 <div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1452112315" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
@@ -462,6 +494,15 @@ scratchResult.addEventListener("click",event=>{
  const button=event.target.closest(".challenge-complete-button");
  if(!button||button.disabled)return;
  const gate=button.closest(".scratch-gate");
+ if(gate.dataset.nextChallenge==="FINAL"){
+  const panel=document.getElementById("expertCertificatePanel");
+  panel.hidden=false;
+  const teamName=config && config.team ? config.team : "";
+  document.getElementById("expertTeamName").textContent=teamName || "YOUR TEAM";
+  document.getElementById("certificateTeamEntry").hidden=!!teamName;
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
  showScratchChallenge(gate.dataset.nextChallenge==="2"?"NEXT27":"PLAY27");
 });
 if(isTestMode){
@@ -473,6 +514,40 @@ if(isTestMode){
  document.querySelector("#successPanel > p").textContent="Missions 1, 2 and 3 have been marked as complete for testing. Enter a Scratch access code below to preview any challenge.";
  document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · You can preview any challenge using START27, NEXT27 or PLAY27 in this access field.";
 }
+document.getElementById("downloadCertificate").addEventListener("click",()=>{
+ const teamField=document.getElementById("certificateTeamInput");
+ const team=(config && config.team ? config.team : teamField.value).trim().toUpperCase();
+ const feedback=document.getElementById("certificateFeedback");
+ if(!team){document.getElementById("certificateTeamFeedback").textContent="Enter your team name to create the certificate.";return;}
+ document.getElementById("expertTeamName").textContent=team;
+ const esc=value=>String(value).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+ const stream=[
+  "0.05 0.10 0.17 rg 0 0 842 595 re f","0.08 0.16 0.25 rg 24 24 794 547 re f",
+  "0.20 0.78 0.86 RG 3 w 38 38 766 519 re S","0.74 0.95 0.43 RG 1 w 52 52 738 491 re S",
+  "BT /F1 14 Tf 0.45 0.86 0.91 rg 1 0 0 1 300 520 Tm (ROBOLENGUA  |  VIELHA 2027) Tj ET",
+  "BT /F2 34 Tf 1 1 1 rg 1 0 0 1 205 445 Tm (CERTIFICATE OF ACHIEVEMENT) Tj ET",
+  "BT /F1 16 Tf 0.82 0.88 0.94 rg 1 0 0 1 280 390 Tm (THIS CERTIFICATE IS PROUDLY AWARDED TO) Tj ET",
+  "BT /F2 38 Tf 0.45 0.86 0.91 rg 1 0 0 1 0 0 Tm 1 0 0 1 421 325 Tm ("+esc(team)+") Tj ET",
+  "BT /F1 17 Tf 1 1 1 rg 1 0 0 1 322 270 Tm (PROGRAMMING EXPERT) Tj ET",
+  "BT /F1 13 Tf 0.74 0.95 0.43 rg 1 0 0 1 252 220 Tm (FOR COMPLETING ALL THREE SCRATCH CHALLENGES) Tj ET",
+  "BT /F1 12 Tf 0.82 0.88 0.94 rg 1 0 0 1 270 155 Tm (CODE  |  CREATE  |  COMMUNICATE  |  COLLABORATE) Tj ET",
+  "BT /F1 10 Tf 0.45 0.86 0.91 rg 1 0 0 1 353 92 Tm (ROBOLENGUA 2027) Tj ET"
+ ].join("\n");
+ const objects=[
+  "<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+  "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream"
+ ];
+ let pdf="%PDF-1.4\n";const offsets=[0];
+ objects.forEach((obj,index)=>{offsets.push(pdf.length);pdf+=(index+1)+" 0 obj\n"+obj+"\nendobj\n";});
+ const xref=pdf.length;pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
+ for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+ pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+ const blob=new Blob([pdf],{type:"application/pdf"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="ROBOLENGUA_"+team+"_PROGRAMMING_EXPERT.pdf";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ feedback.textContent="Your team certificate has been downloaded.";feedback.classList.add("good");
+});
 document.getElementById("transmitButton").addEventListener("click",()=>{
  const input=document.getElementById("finalCode");
  const feedback=document.getElementById("transmitFeedback");
