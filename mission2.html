@@ -80,7 +80,6 @@ const authorisedTeams = {
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const alphabetValues=alphabet.map((letter,index)=>index+1);
 const params=new URLSearchParams(window.location.search);
-const team=(params.get("team")||"").toUpperCase();
 const access=(params.get("access")||"").toUpperCase();
 const isTestMode=params.get("test")==="TEST27" && localStorage.getItem("roboLinguaTestMode")==="complete";
 const team=isTestMode ? "PIXEL" : (params.get("team")||"").toUpperCase();
