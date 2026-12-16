@@ -41,6 +41,24 @@
     const team = accessCodes[code];
     window.location.href = "mission2.html?team=" + encodeURIComponent(team) + "&access=" + encodeURIComponent(code);
   });
+  const testAccessButton = document.getElementById("testAccessButton");
+  const testAccessCode = document.getElementById("testAccessCode");
+  const testAccessFeedback = document.getElementById("testAccessFeedback");
+  testAccessButton.addEventListener("click", () => {
+    const code = testAccessCode.value.trim().toUpperCase();
+    if (code !== "TEST27") {
+      testAccessFeedback.textContent = "Test code not recognised.";
+      testAccessFeedback.className = "feedback error";
+      return;
+    }
+    localStorage.setItem("roboLinguaTestMode", "complete");
+    localStorage.setItem("roboLinguaStation1", "complete");
+    window.location.href = "mission2.html?test=TEST27";
+  });
+  testAccessCode.addEventListener("keydown", event => {
+    if (event.key === "Enter") testAccessButton.click();
+  });
+
   document.getElementById("teamAccessCode").addEventListener("keydown", event => {
     if (event.key === "Enter") accessButton.click();
   });
