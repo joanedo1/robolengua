@@ -237,7 +237,105 @@ const scratchCodeInput=document.getElementById("scratchCode");
 const scratchFeedback=document.getElementById("scratchFeedback");
 const scratchResult=document.getElementById("scratchResult");
 const scratchChallenges={
- "START27":{number:1,title:"SCRATCH CHALLENGE 1",html:'<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451612252/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 1"></iframe></div><div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451612252" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>'},
+ "START27":{number:1,title:"SCRATCH CHALLENGE 1",html:`
+<section class="scratch-instructions">
+<div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
+<h3>🤖 ROBO LENGUA – SCRATCH MISSION 1<br>THE ROBOT'S JOURNEY</h3>
+<p><strong>Your mission: Make the robot move, communicate and reach its destination!</strong></p>
+<h4>1. THE CHALLENGE</h4>
+<p>The ROBO LENGUA robot needs your help! Program it to travel across the technological environment, visit three checkpoints and reach the final destination.</p>
+<p>Your robot must follow the correct route and communicate at the start and at every checkpoint.</p>
+<h4>2. WHAT YOU HAVE TO DO</h4>
+<p><strong>STEP 1 – GET READY!</strong></p>
+<ul>
+<li>Open the Scratch project and find the ROBO LENGUA robot sprite.</li>
+<li>Check that the robot has all five costumes: <code>robot</code>, <code>walk 1</code>, <code>walk 2</code>, <code>walk 3</code> and <code>celebrate</code>. Do not delete or rename them.</li>
+<li>Identify the START point, the three checkpoints and the final destination on the stage.</li>
+<li>Plan the route the robot must follow. Use the positions shown in the project.</li>
+</ul>
+<p><strong>STEP 2 – APPEAR AT START AND SAY HELLO!</strong></p>
+<p>When the green flag is clicked, the robot must:</p>
+<ul>
+<li>Go to the START position.</li>
+<li>Show itself.</li>
+<li>Switch to the <code>robot</code> costume (the normal, standing pose).</li>
+<li>Say <strong>HELLO!</strong> for 2 seconds before starting to move.</li>
+</ul>
+<p class="scratch-note">The greeting happens at START, as soon as the mission begins. Do not use HELLO! again at Checkpoint 1.</p>
+<p><strong>STEP 3 – TRAVEL TO THE THREE CHECKPOINTS</strong></p>
+<p>Guide the robot along the route, moving from one checkpoint to the next. While it is travelling, animate its movement by switching costumes in this order:</p>
+<ul>
+<li><code>walk 1</code> → <code>walk 2</code> → <code>walk 3</code></li>
+<li>Repeat this sequence while the robot moves so that the walking animation continues along the route.</li>
+<li>When the robot reaches a checkpoint, stop the walking animation and switch back to <code>robot</code> before it speaks.</li>
+<li>After saying the checkpoint word, continue the journey and restart the walking animation.</li>
+</ul>
+<table class="scratch-object-table">
+<thead><tr><th>Location</th><th>What the robot must say</th><th>Costume</th></tr></thead>
+<tbody>
+<tr><td>START</td><td><strong>HELLO!</strong></td><td><code>robot</code></td></tr>
+<tr><td>CHECKPOINT 1</td><td><strong>READY!</strong></td><td><code>robot</code></td></tr>
+<tr><td>CHECKPOINT 2</td><td><strong>CODE!</strong></td><td><code>robot</code></td></tr>
+<tr><td>CHECKPOINT 3</td><td><strong>ROBOT!</strong></td><td><code>robot</code></td></tr>
+</tbody>
+</table>
+<p><strong>STEP 4 – REACH THE DESTINATION</strong></p>
+<p>After visiting all three checkpoints:</p>
+<ul>
+<li>Move the robot to the final destination.</li>
+<li>Stop the walking animation.</li>
+<li>Switch to the <code>celebrate</code> costume.</li>
+<li>Make the robot say <strong>MISSION COMPLETE!</strong></li>
+</ul>
+<p><strong>STEP 5 – FINISH THE MISSION</strong></p>
+<ul>
+<li>Keep the celebration visible while the robot says its final message.</li>
+<li>Wait 5 seconds.</li>
+<li>Hide the robot.</li>
+</ul>
+<h4>3. SCRATCH COSTUMES AND BLOCKS YOU WILL NEED</h4>
+<table class="scratch-object-table">
+<thead><tr><th>Costume</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><code>robot</code></td><td>At START, while speaking at each checkpoint, and whenever the robot is standing still.</td></tr>
+<tr><td><code>walk 1</code></td><td>First frame of the walking animation.</td></tr>
+<tr><td><code>walk 2</code></td><td>Second frame of the walking animation.</td></tr>
+<tr><td><code>walk 3</code></td><td>Third frame of the walking animation. Then repeat from <code>walk 1</code> while moving.</td></tr>
+<tr><td><code>celebrate</code></td><td>At the final destination, when the mission is complete.</td></tr>
+</tbody>
+</table>
+<table class="scratch-object-table">
+<thead><tr><th>Category</th><th>Blocks / actions</th></tr></thead>
+<tbody>
+<tr><td>Events</td><td>When green flag clicked</td></tr>
+<tr><td>Motion</td><td>Go to x/y, change x/y, glide</td></tr>
+<tr><td>Looks</td><td>Show, hide, switch costume, say</td></tr>
+<tr><td>Control</td><td>Wait, repeat</td></tr>
+</tbody>
+</table>
+<p>You can combine different blocks to create your own solution. Make sure the robot reaches each location in the correct order.</p>
+<h4>4. MISSION CHECKLIST</h4>
+<ul class="scratch-checklist">
+<li>The robot appears at START when the green flag is clicked.</li>
+<li>The robot uses the <code>robot</code> costume and says HELLO! at START.</li>
+<li>The robot follows the route in the correct order.</li>
+<li>The <code>walk 1</code>, <code>walk 2</code> and <code>walk 3</code> costumes repeat while the robot moves.</li>
+<li>The robot stops and uses the <code>robot</code> costume to speak at each checkpoint.</li>
+<li>The robot says READY! at Checkpoint 1.</li>
+<li>The robot says CODE! at Checkpoint 2.</li>
+<li>The robot says ROBOT! at Checkpoint 3.</li>
+<li>The robot reaches the final destination.</li>
+<li>The robot switches to the <code>celebrate</code> costume and says MISSION COMPLETE!</li>
+<li>The robot waits 5 seconds and then disappears.</li>
+</ul>
+<h4>5. FINAL TEST</h4>
+<p>Click the green flag and watch your robot complete the entire journey. Check that the greeting, walking animation, checkpoint messages and celebration all happen at the right moment.</p>
+<div class="scratch-mission-complete">CAN YOUR TEAM COMPLETE THE MISSION?</div>
+<p><strong>Remember: A robot only does what you tell it to do. Be precise with your instructions!</strong></p>
+</section>
+<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451612252/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 1"></iframe></div>
+<div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451612252" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
+`},
  "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:`
 <section class="scratch-instructions">
 <div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
