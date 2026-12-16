@@ -82,8 +82,10 @@ const alphabetValues=alphabet.map((letter,index)=>index+1);
 const params=new URLSearchParams(window.location.search);
 const team=(params.get("team")||"").toUpperCase();
 const access=(params.get("access")||"").toUpperCase();
+const isTestMode=params.get("test")==="TEST27" && localStorage.getItem("roboLinguaTestMode")==="complete";
+const team=isTestMode ? "PIXEL" : (params.get("team")||"").toUpperCase();
 const config=authorisedTeams[team];
-const authorised=!!config && config.code===access;
+const authorised=isTestMode || (!!config && config.code===access);
 const teamCard=document.getElementById("teamCard");
 const denied=document.getElementById("accessDenied");
 
@@ -156,6 +158,21 @@ if(!authorised){
   document.getElementById("checkTeamName").disabled=true;
   nameFeedback.textContent="Team name already confirmed on this device.";nameFeedback.classList.add("good");
   document.getElementById("completedTeamName").textContent=team;teamComplete.hidden=false;
+ }
+ if(isTestMode){
+  localStorage.setItem("roboLinguaMission2Numbers-"+team,"complete");
+  localStorage.setItem("roboLinguaMission2Name-"+team,"complete");
+  numberSolutions.forEach((value,index)=>{const input=document.getElementById("number-"+index);input.value=value;input.disabled=true;});
+  unlockAlphabet();
+  nameInput.value=team;
+  nameInput.disabled=true;
+  document.getElementById("checkTeamName").disabled=true;
+  nameFeedback.textContent="TEST MODE · Mission 2 marked as complete.";
+  nameFeedback.classList.add("good");
+  document.getElementById("completedTeamName").textContent=team;
+  teamComplete.hidden=false;
+  const reminder=teamComplete.querySelector(".teacher-reminder");
+  if(reminder) reminder.textContent="TEST MODE · Mission 2 completed automatically. Open Mission 3 to continue testing.";
  }
 }
 </script>
