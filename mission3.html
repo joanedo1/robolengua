@@ -136,9 +136,17 @@
  <p class="panel-copy">First, join the ROBOLENGUA Scratch class. Your teacher will check that your team has registered before giving you the access code for the challenges.</p>
  <a class="action scratch-open-link" id="scratchClassJoinButton" href="#" target="_blank" rel="noopener noreferrer" hidden>JOIN THE SCRATCH CLASS ↗</a>
  <p class="feedback" id="scratchClassStatus" aria-live="polite">Loading the Scratch class link…</p>
+ <div id="scratchRegistrationCheck" hidden style="margin-top:18px;padding:16px;border:1px solid #40516e;border-radius:8px;background:#0b1426">
+  <label style="display:flex;gap:10px;align-items:flex-start;color:#dbe6f5;font-size:13px;line-height:1.6;cursor:pointer">
+   <input id="scratchRegisteredCheckbox" type="checkbox" style="margin-top:4px;accent-color:var(--lime);width:18px;height:18px;flex-shrink:0">
+   <span>I have joined the ROBOLENGUA Scratch class and completed my registration.</span>
+  </label>
+  <button class="action" id="confirmScratchRegistration" type="button" style="margin-top:14px" disabled>CONFIRM REGISTRATION</button>
+  <p class="feedback" id="scratchRegistrationFeedback" aria-live="polite"></p>
+ </div>
  <div id="scratchCodeGate" hidden>
   <h2>Enter your Scratch access code</h2>
-  <p class="panel-copy">Ask your teacher for the code after they have checked your registration.</p>
+  <p class="panel-copy">Your teacher must check your registration and give you the access code before you continue.</p>
   <form class="access-form" id="scratchAccessForm">
    <label class="sr-only" for="scratchCode">Scratch access code</label>
    <input class="text-input" id="scratchCode" maxlength="12" autocomplete="off" placeholder="ENTER SCRATCH CODE" required>
@@ -253,6 +261,10 @@ form.addEventListener("submit",event=>{
 });
 const scratchJoinButton=document.getElementById("scratchClassJoinButton");
 const scratchClassStatus=document.getElementById("scratchClassStatus");
+const scratchRegistrationCheck=document.getElementById("scratchRegistrationCheck");
+const scratchRegisteredCheckbox=document.getElementById("scratchRegisteredCheckbox");
+const confirmScratchRegistration=document.getElementById("confirmScratchRegistration");
+const scratchRegistrationFeedback=document.getElementById("scratchRegistrationFeedback");
 const scratchCodeGate=document.getElementById("scratchCodeGate");
 fetch("data/config.json?v="+Date.now())
  .then(response=>{if(!response.ok)throw new Error("Config unavailable");return response.json();})
@@ -273,8 +285,23 @@ fetch("data/config.json?v="+Date.now())
  })
  .catch(()=>{scratchClassStatus.textContent="The Scratch class link could not be loaded. Ask your teacher for help.";});
 scratchJoinButton.addEventListener("click",()=>{
+ scratchRegistrationCheck.hidden=false;
+ scratchClassStatus.textContent="Scratch class opened in a new tab. Complete your registration, then tick the confirmation box below.";
+});
+scratchRegisteredCheckbox.addEventListener("change",()=>{
+ confirmScratchRegistration.disabled=!scratchRegisteredCheckbox.checked;
+ scratchRegistrationFeedback.textContent="";
+});
+confirmScratchRegistration.addEventListener("click",()=>{
+ if(!scratchRegisteredCheckbox.checked){
+  scratchRegistrationFeedback.textContent="Please confirm that you have registered for the Scratch class.";
+  scratchRegistrationFeedback.className="feedback error";
+  return;
+ }
  scratchCodeGate.hidden=false;
- scratchClassStatus.textContent="Scratch class opened in a new tab. Register your team, then ask your teacher to verify your registration and provide the access code.";
+ scratchRegistrationFeedback.textContent="Confirmation recorded on this device. Your teacher must verify your registration before giving you the access code.";
+ scratchRegistrationFeedback.className="feedback good";
+ scratchCodeGate.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 const scratchAccessForm=document.getElementById("scratchAccessForm");
 const scratchCodeInput=document.getElementById("scratchCode");
