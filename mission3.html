@@ -131,15 +131,21 @@
 <p>The seven-letter message has been transmitted correctly. The robot's communication system is back online.</p>
 <div class="teacher-reminder">MISSION 3 COMPLETE. Your robot has received the message. Collect a Scratch access code from your teacher and enter it below to open the next challenge.</div>
 <div class="scratch-access" id="scratchAccess">
- <div class="card-label">NEXT STEP · SCRATCH CHALLENGE</div>
- <h2>Enter your Scratch access code</h2>
- <p class="panel-copy">Your teacher will give your team one of the three access codes. Enter it here to open the corresponding challenge.</p>
- <form class="access-form" id="scratchAccessForm">
-  <label class="sr-only" for="scratchCode">Scratch access code</label>
-  <input class="text-input" id="scratchCode" maxlength="12" autocomplete="off" placeholder="ENTER SCRATCH CODE" required>
-  <button class="action" type="submit">OPEN CHALLENGE</button>
- </form>
- <p class="feedback" id="scratchFeedback" aria-live="polite"></p>
+ <div class="card-label">NEXT STEP · JOIN THE SCRATCH CLASS</div>
+ <h2>Register for our Scratch class</h2>
+ <p class="panel-copy">First, join the ROBOLENGUA Scratch class. Your teacher will check that your team has registered before giving you the access code for the challenges.</p>
+ <a class="action scratch-open-link" id="scratchClassJoinButton" href="#" target="_blank" rel="noopener noreferrer" hidden>JOIN THE SCRATCH CLASS ↗</a>
+ <p class="feedback" id="scratchClassStatus" aria-live="polite">Loading the Scratch class link…</p>
+ <div id="scratchCodeGate" hidden>
+  <h2>Enter your Scratch access code</h2>
+  <p class="panel-copy">Ask your teacher for the code after they have checked your registration.</p>
+  <form class="access-form" id="scratchAccessForm">
+   <label class="sr-only" for="scratchCode">Scratch access code</label>
+   <input class="text-input" id="scratchCode" maxlength="12" autocomplete="off" placeholder="ENTER SCRATCH CODE" required>
+   <button class="action" type="submit">OPEN CHALLENGE</button>
+  </form>
+  <p class="feedback" id="scratchFeedback" aria-live="polite"></p>
+ </div>
 </div>
 <div class="scratch-result" id="scratchResult" hidden></div>
 </section>
@@ -244,6 +250,31 @@ form.addEventListener("submit",event=>{
  denied.hidden=true;
  accessFeedback.textContent="";
  unlock(config);
+});
+const scratchJoinButton=document.getElementById("scratchClassJoinButton");
+const scratchClassStatus=document.getElementById("scratchClassStatus");
+const scratchCodeGate=document.getElementById("scratchCodeGate");
+fetch("data/config.json?v="+Date.now())
+ .then(response=>{if(!response.ok)throw new Error("Config unavailable");return response.json();})
+ .then(data=>{
+  const url=typeof data.scratchClassUrl==="string"?data.scratchClassUrl.trim():"";
+  if(data.scratchClassVisible===true && url){
+   try{
+    const parsed=new URL(url);
+    if(parsed.protocol==="https:" && parsed.hostname==="scratch.mit.edu"){
+     scratchJoinButton.href=parsed.href;
+     scratchJoinButton.hidden=false;
+     scratchClassStatus.textContent="Join the class first. After clicking the registration button, you can enter the access code provided by your teacher.";
+     return;
+    }
+   }catch(_){}
+  }
+  scratchClassStatus.textContent="The Scratch class link is not available yet. Ask your teacher for help.";
+ })
+ .catch(()=>{scratchClassStatus.textContent="The Scratch class link could not be loaded. Ask your teacher for help.";});
+scratchJoinButton.addEventListener("click",()=>{
+ scratchCodeGate.hidden=false;
+ scratchClassStatus.textContent="Scratch class opened in a new tab. Register your team, then ask your teacher to verify your registration and provide the access code.";
 });
 const scratchAccessForm=document.getElementById("scratchAccessForm");
 const scratchCodeInput=document.getElementById("scratchCode");
@@ -529,6 +560,8 @@ scratchResult.addEventListener("click",event=>{
 });
 if(isTestMode){
  accessPanel.hidden=true;
+ scratchCodeGate.hidden=false;
+ scratchClassStatus.textContent="TEST MODE · Scratch registration step bypassed.";
  challenge.hidden=false;
  document.getElementById("successPanel").hidden=false;
  document.querySelector("#successPanel .complete-kicker").textContent="TEST MODE · MISSIONS 1–3 BYPASSED";
