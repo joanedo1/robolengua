@@ -39,6 +39,23 @@
 .scratch-open-link .action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 
 .scratch-pending{padding:15px;border:1px dashed #617694;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.6}
+.scratch-instructions{margin:8px 0 22px;padding:22px;background:#17233b;border:1px solid var(--line);border-radius:10px;color:#dbe6f5;font-size:13px;line-height:1.7}
+.scratch-instructions-kicker{font:10px var(--mono);letter-spacing:.12em;color:var(--cyan);margin-bottom:8px}
+.scratch-instructions h3{font-size:clamp(20px,3vw,27px);line-height:1.25;color:#fff;margin:0 0 12px}
+.scratch-instructions h4{font:700 12px var(--mono);letter-spacing:.06em;color:var(--cyan);margin:24px 0 8px}
+.scratch-instructions p{margin:8px 0}
+.scratch-instructions ul{padding-left:22px;margin:8px 0 12px}
+.scratch-instructions li{padding:2px 0}
+.scratch-note{padding:11px 13px;border-left:3px solid var(--lime);background:#bdf36d0d}
+.scratch-object-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:12px}
+.scratch-object-table th,.scratch-object-table td{padding:10px 12px;border:1px solid #40516e;text-align:left}
+.scratch-object-table th{background:#0b1426;color:var(--cyan);font:10px var(--mono);letter-spacing:.06em}
+.scratch-object-table td{background:#101b30}
+.scratch-checklist{list-style:none;padding-left:0!important}
+.scratch-checklist li{position:relative;padding:5px 8px 5px 30px;border-bottom:1px solid #ffffff12}
+.scratch-checklist li::before{content:"□";position:absolute;left:8px;color:var(--lime);font-size:16px;line-height:1.3}
+.scratch-mission-complete{margin:20px 0 12px;padding:13px;border:1px solid var(--lime);border-radius:7px;text-align:center;color:var(--lime);font:700 15px var(--mono);letter-spacing:.1em}
+
 
 @media(max-width:760px){.mission-intro{padding-top:40px}.decoder-guide{grid-template-columns:1fr}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.panel{padding:17px}.access-form{flex-direction:column}.access-form .action{min-height:43px}.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.letter-card{padding:13px}.topbar-tag{font-size:8px}}
@@ -221,7 +238,62 @@ const scratchFeedback=document.getElementById("scratchFeedback");
 const scratchResult=document.getElementById("scratchResult");
 const scratchChallenges={
  "START27":{number:1,title:"SCRATCH CHALLENGE 1",html:'<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451612252/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 1"></iframe></div><div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451612252" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>'},
- "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:'<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451949495/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 2"></iframe></div><div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451949495" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>'},
+ "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:`
+<section class="scratch-instructions">
+<div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
+<h3>🤖 MISSION 2 – THE ROBOT'S LANGUAGE LAB</h3>
+<p>Welcome to the ROBO LENGUA technology lab!</p>
+<p>Your robot has entered a laboratory full of technological objects. Your mission is to program it to explore the lab, discover three objects and learn their names in English.</p>
+<h4>1. SET UP THE SCENE</h4>
+<p>Before starting, you must position all the characters using Scratch code.</p>
+<ul>
+<li><strong>ROBOT:</strong> Place your robot on the START position.</li>
+<li><strong>ROBOT ARM:</strong> Place it inside the ROBOT ARM marked area.</li>
+<li><strong>3D PRINTER:</strong> Place it inside the 3D PRINTER marked area.</li>
+<li><strong>LAPTOP:</strong> Place it inside the LAPTOP marked area.</li>
+</ul>
+<p class="scratch-note">Remember: All characters must be positioned using programming blocks, not by dragging them into place with the mouse.</p>
+<h4>2. PROGRAM THE ROBOT'S MOVEMENT</h4>
+<p>Now it's time to make your robot move!</p>
+<p>Program the robot to move around the laboratory using the keyboard arrows.</p>
+<ul>
+<li><strong>UP</strong> arrow: Move up.</li>
+<li><strong>DOWN</strong> arrow: Move down.</li>
+<li><strong>RIGHT</strong> arrow: Move right.</li>
+<li><strong>LEFT</strong> arrow: Move left.</li>
+</ul>
+<p>Make sure your robot stays inside the stage.</p>
+<h4>3. DISCOVER THE OBJECTS</h4>
+<p>Your robot must visit the three technological objects.</p>
+<p>Program the robot so that when it touches each object, it says its name in English.</p>
+<table class="scratch-object-table">
+<thead><tr><th>Object</th><th>What the robot must say</th></tr></thead>
+<tbody>
+<tr><td>Robot arm</td><td><strong>ROBOT ARM!</strong></td></tr>
+<tr><td>3D printer</td><td><strong>3D PRINTER!</strong></td></tr>
+<tr><td>Laptop</td><td><strong>LAPTOP!</strong></td></tr>
+</tbody>
+</table>
+<p>Each object must be detected separately.</p>
+<h4>4. FINAL TEST</h4>
+<p>Click the green flag and test your program.</p>
+<ul class="scratch-checklist">
+<li>The robot appears at START.</li>
+<li>The three objects appear inside their marked areas.</li>
+<li>All characters are positioned using code.</li>
+<li>The robot moves using the arrow keys.</li>
+<li>The robot detects the robot arm.</li>
+<li>The robot detects the 3D printer.</li>
+<li>The robot detects the laptop.</li>
+<li>The robot says the correct English word when touching each object.</li>
+</ul>
+<div class="scratch-mission-complete">MISSION COMPLETE!</div>
+<p>Can you explore the whole laboratory and discover all three objects?</p>
+<p><strong>Remember: Code, create and communicate!</strong></p>
+</section>
+<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451949495/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 2"></iframe></div>
+<div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451949495" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
+`},
  "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:'<div class="scratch-pending">Access code accepted. The Scratch project for Challenge 3 has not been added yet.</div>'}
 };
 scratchAccessForm.addEventListener("submit",event=>{
