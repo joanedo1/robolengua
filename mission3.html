@@ -29,6 +29,14 @@
 .success{margin-top:20px;padding:22px;border:1px solid #5a9a69;border-radius:10px;background:#142b2b}.success .complete-kicker{font:10px var(--mono);letter-spacing:.12em;color:var(--lime)}.success h2{font-size:clamp(25px,4vw,38px);margin:9px 0}.success p{font-size:13px;line-height:1.65;color:#c3d6c9;margin:0}
 .teacher-reminder{margin-top:14px;padding:14px;border-left:3px solid var(--lime);background:#bdf36d0d;color:#e0ecd9;font-size:13px;line-height:1.6}
 .denied{padding:22px;border:1px solid var(--line);border-radius:10px;background:#101b30;color:var(--muted);line-height:1.6}
+.scratch-access{margin-top:22px;padding-top:20px;border-top:1px solid #365343}
+.scratch-access h2{margin:7px 0 10px}
+.scratch-result{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:10px;background:#101b30}
+.scratch-result h2{margin:5px 0 12px;font-size:clamp(22px,4vw,32px)}
+.scratch-frame{position:relative;width:100%;max-width:485px;margin:18px auto 0;aspect-ratio:485/402}
+.scratch-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scratch-pending{padding:15px;border:1px dashed #617694;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.6}
+
 @media(max-width:760px){.mission-intro{padding-top:40px}.decoder-guide{grid-template-columns:1fr}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.panel{padding:17px}.access-form{flex-direction:column}.access-form .action{min-height:43px}.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.letter-card{padding:13px}.topbar-tag{font-size:8px}}
 </style>
@@ -90,7 +98,19 @@
 <span class="complete-kicker">COMMUNICATION RESTORED · 100%</span>
 <h2>MESSAGE RECEIVED!</h2>
 <p>The seven-letter message has been transmitted correctly. The robot's communication system is back online.</p>
-<div class="teacher-reminder">MISSION 3 COMPLETE. Return to your teacher and show the restored system. The teacher will validate your work and give your team the access code and instructions for the Scratch challenge.</div>
+<div class="teacher-reminder">MISSION 3 COMPLETE. Your robot has received the message. Collect a Scratch access code from your teacher and enter it below to open the next challenge.</div>
+<div class="scratch-access" id="scratchAccess">
+ <div class="card-label">NEXT STEP · SCRATCH CHALLENGE</div>
+ <h2>Enter your Scratch access code</h2>
+ <p class="panel-copy">Your teacher will give your team one of the three access codes. Enter it here to open the corresponding challenge.</p>
+ <form class="access-form" id="scratchAccessForm">
+  <label class="sr-only" for="scratchCode">Scratch access code</label>
+  <input class="text-input" id="scratchCode" maxlength="12" autocomplete="off" placeholder="ENTER SCRATCH CODE" required>
+  <button class="action" type="submit">OPEN CHALLENGE</button>
+ </form>
+ <p class="feedback" id="scratchFeedback" aria-live="polite"></p>
+</div>
+<div class="scratch-result" id="scratchResult" hidden></div>
 </section>
 </section>
 
@@ -191,6 +211,31 @@ form.addEventListener("submit",event=>{
  denied.hidden=true;
  accessFeedback.textContent="";
  unlock(config);
+});
+const scratchAccessForm=document.getElementById("scratchAccessForm");
+const scratchCodeInput=document.getElementById("scratchCode");
+const scratchFeedback=document.getElementById("scratchFeedback");
+const scratchResult=document.getElementById("scratchResult");
+const scratchChallenges={
+ "START27":{number:1,title:"SCRATCH CHALLENGE 1",html:'<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451612252/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 1"></iframe></div>'},
+ "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:'<div class="scratch-pending">Access code accepted. The Scratch project for Challenge 2 has not been added yet.</div>'},
+ "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:'<div class="scratch-pending">Access code accepted. The Scratch project for Challenge 3 has not been added yet.</div>'}
+};
+scratchAccessForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ const code=scratchCodeInput.value.trim().toUpperCase();
+ const selected=scratchChallenges[code];
+ scratchFeedback.classList.remove("good");
+ if(!selected){
+  scratchFeedback.textContent="CODE NOT RECOGNISED. Check it with your teacher.";
+  scratchResult.hidden=true;
+  return;
+ }
+ scratchFeedback.textContent="ACCESS GRANTED · "+selected.title;
+ scratchFeedback.classList.add("good");
+ scratchResult.innerHTML='<div class="card-label">ACCESS GRANTED · CHALLENGE '+selected.number+'</div><h2>'+selected.title+'</h2>'+selected.html;
+ scratchResult.hidden=false;
+ scratchResult.scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("transmitButton").addEventListener("click",()=>{
  const input=document.getElementById("finalCode");
