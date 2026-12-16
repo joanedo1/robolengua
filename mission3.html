@@ -60,9 +60,9 @@
 @media(max-width:760px){.mission-intro{padding-top:40px}.decoder-guide{grid-template-columns:1fr}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.panel{padding:17px}.access-form{flex-direction:column}.access-form .action{min-height:43px}.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.letter-card{padding:13px}.topbar-tag{font-size:8px}}
 </style>
-</head>
+\n<style>.test-mode-exit{margin-left:auto;margin-right:18px;padding:9px 12px;border:1px solid #f3a64b;border-radius:5px;background:#3a2a19;color:#ffd49a;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.test-mode-exit:hover{background:#53391f}@media(max-width:480px){.test-mode-exit{margin-right:8px;padding:7px 8px;font-size:8px}.topbar-tag{display:none}}</style>\n</head>
 <body>
-<div class="topbar"><a class="brand" href="index.html"><span class="brand-mark brand-bot"><span></span></span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span></div>
+<div class="topbar"><a class="brand" href="index.html"><span class="brand-mark brand-bot"><span></span></span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span><button id="exitTestMode" class="test-mode-exit" type="button" hidden>EXIT TEST MODE ✕</button></div>
 <main class="shell">
 <section class="mission-intro">
 <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#003</span></div>
@@ -439,4 +439,17 @@ document.getElementById("transmitButton").addEventListener("click",()=>{
  document.getElementById("successPanel").hidden=false;
 });
 </script>
-</body></html>
+\n<script>
+(() => {
+  const button = document.getElementById("exitTestMode");
+  if (localStorage.getItem("roboLinguaTestMode") !== "complete") return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    localStorage.removeItem("roboLinguaTestMode");
+    localStorage.removeItem("roboLinguaStation1");
+    localStorage.removeItem("roboLinguaMission2Numbers-PIXEL");
+    localStorage.removeItem("roboLinguaMission2Name-PIXEL");
+    window.location.href = "mission1.html";
+  });
+})();
+</script>\n</body></html>
