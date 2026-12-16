@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=test27fix1" defer></script>
 
 <style>.access-entry{width:min(100%,390px)}.access-entry label{font:9px var(--mono);letter-spacing:.1em;color:var(--cyan)}.access-entry .answer-row{margin-top:8px}.access-entry input{letter-spacing:.08em}.access-entry .feedback{margin-bottom:0}</style>
 \n<style>.test-mode-exit{margin-left:auto;margin-right:18px;padding:9px 12px;border:1px solid #f3a64b;border-radius:5px;background:#3a2a19;color:#ffd49a;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.test-mode-exit:hover{background:#53391f}@media(max-width:480px){.test-mode-exit{margin-right:8px;padding:7px 8px;font-size:8px}.topbar-tag{display:none}}</style>\n</head>
@@ -84,6 +84,27 @@
     <footer><span>ROBOLENGUA · MISSION 01</span><span>THINK · DECODE · CREATE</span></footer>
   </main>
 \n<script>
+(() => {
+  const button = document.getElementById("testAccessButton");
+  const input = document.getElementById("testAccessCode");
+  const feedback = document.getElementById("testAccessFeedback");
+  function runTestAccess() {
+    if (input.value.trim().toUpperCase() !== "TEST27") {
+      feedback.textContent = "Test code not recognised. Enter TEST27.";
+      feedback.className = "feedback error";
+      return;
+    }
+    localStorage.setItem("roboLinguaTestMode", "complete");
+    localStorage.setItem("roboLinguaStation1", "complete");
+    window.location.assign("mission2.html?test=TEST27");
+  }
+  button.addEventListener("click", runTestAccess);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") runTestAccess();
+  });
+})();
+</script>
+<script>
 (() => {
   const button = document.getElementById("exitTestMode");
   if (localStorage.getItem("roboLinguaTestMode") !== "complete") return;
