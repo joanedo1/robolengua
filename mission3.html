@@ -457,6 +457,18 @@ function showScratchChallenge(code){
  scratchFeedback.classList.add("good");
  scratchResult.innerHTML='<div class="card-label">ACCESS GRANTED · CHALLENGE '+selected.number+'</div><h2>'+selected.title+'</h2>'+selected.html;
  scratchResult.hidden=false;
+ // In test mode, bypass teacher-code gates so every challenge and the certificate can be previewed directly.
+ if(isTestMode){
+  const gate=scratchResult.querySelector(".scratch-gate");
+  if(gate){
+   const gateInput=gate.querySelector(".challenge-gate-code");
+   const gateFeedback=gate.querySelector(".challenge-gate-feedback");
+   const gateButton=gate.querySelector(".challenge-complete-button");
+   if(gateInput){gateInput.value="TEST MODE";gateInput.disabled=true;gateInput.placeholder="NOT REQUIRED IN TEST MODE";}
+   if(gateFeedback){gateFeedback.textContent="TEST MODE · TEACHER CODE BYPASSED.";gateFeedback.classList.add("good");}
+   if(gateButton){gateButton.disabled=false;}
+  }
+ }
  scratchResult.scrollIntoView({behavior:"smooth",block:"start"});
 }
 scratchAccessForm.addEventListener("submit",event=>{
