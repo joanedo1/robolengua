@@ -145,6 +145,8 @@ const teams={
  "THINK3":{team:"LOGIC",colour:"ORANGE TEAM",word:"MACHINE"},
  "PIXEL3":{team:"INPUT",colour:"ORANGE TEAM",word:"LOGICAL"}
 };
+const params=new URLSearchParams(window.location.search);
+const isTestMode=params.get("test")==="TEST27" && localStorage.getItem("roboLinguaTestMode")==="complete";
 const form=document.getElementById("accessForm");
 const accessInput=document.getElementById("accessCode");
 const accessFeedback=document.getElementById("accessFeedback");
@@ -413,6 +415,15 @@ scratchAccessForm.addEventListener("submit",event=>{
  scratchResult.hidden=false;
  scratchResult.scrollIntoView({behavior:"smooth",block:"start"});
 });
+if(isTestMode){
+ accessPanel.hidden=true;
+ challenge.hidden=false;
+ document.getElementById("successPanel").hidden=false;
+ document.querySelector("#successPanel .complete-kicker").textContent="TEST MODE · MISSIONS 1–3 BYPASSED";
+ document.querySelector("#successPanel h2").textContent="TEST ACCESS GRANTED!";
+ document.querySelector("#successPanel > p").textContent="Missions 1, 2 and 3 have been marked as complete for testing. Enter a Scratch access code below to preview any challenge.";
+ document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · Choose START27, NEXT27 or PLAY27 to preview the corresponding Scratch challenge.";
+}
 document.getElementById("transmitButton").addEventListener("click",()=>{
  const input=document.getElementById("finalCode");
  const feedback=document.getElementById("transmitFeedback");
