@@ -22,6 +22,24 @@
 <div class="language-tags"><span>HELLO!</span><span>BONJOUR!</span><span>LET'S CODE!</span></div>
 <a class="landing-cta" href="mission1.html">START THE CHALLENGE <span>↗</span></a>
 <div style="margin-top:12px"><a class="landing-cta" href="briefing.html" style="background:transparent;border:1px solid var(--cyan);color:var(--cyan)">EVENT BRIEFING <span>↗</span></a></div>
+<div style="margin-top:12px"><a id="scratchJoinButton" class="landing-cta" href="#" target="_blank" rel="noopener noreferrer" hidden>JOIN OUR SCRATCH CLASS <span>↗</span></a></div>
+<div style="margin-top:22px">
+  <button id="teacherAccessButton" class="landing-cta" type="button" style="background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--muted)">TEACHER ACCESS</button>
+  <section id="teacherPanel" hidden style="margin-top:14px;padding:18px;border:1px solid var(--cyan);border-radius:12px;background:rgba(8,20,38,.92);text-align:left">
+    <label for="teacherCode" style="display:block;margin-bottom:8px;font-family:'DM Mono',monospace;font-size:.8rem">TEACHER CODE</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="teacherCode" type="password" autocomplete="off" placeholder="Enter access code" style="flex:1;min-width:160px;padding:12px;border:1px solid var(--cyan);border-radius:6px;background:#0b1c32;color:white">
+      <button id="validateTeacherCode" class="landing-cta" type="button">UNLOCK</button>
+    </div>
+    <p id="teacherFeedback" class="feedback" aria-live="polite"></p>
+    <div id="teacherDetails" hidden>
+      <label for="scratchUrlField" style="display:block;margin:12px 0 8px;font-family:'DM Mono',monospace;font-size:.8rem">CURRENT SCRATCH CLASS LINK</label>
+      <input id="scratchUrlField" type="text" readonly style="box-sizing:border-box;width:100%;padding:12px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:#0b1c32;color:white">
+      <button id="copyScratchUrl" class="landing-cta" type="button" style="margin-top:10px">COPY LINK</button>
+      <p style="font-size:.85rem;line-height:1.5;color:var(--muted)">To publish or update the link, edit <code>data/config.json</code> in the ROBOLENGUA GitHub repository. Set <code>scratchClassUrl</code> to the class URL and <code>scratchClassVisible</code> to <code>true</code>. Set it to <code>false</code> to hide the student button.</p>
+    </div>
+  </section>
+</div>
 <div class="landing-note">ONE TEAM · TWO LANGUAGES · ENDLESS IDEAS</div>
 </div>
 <div class="robot-scene">
@@ -58,4 +76,4 @@
 <div><span class="pillar-icon">↗</span><b>COLLABORATE</b><small>Learn together</small></div>
 </section>
 <footer><span>ROBOLENGUA · VIELHA 2027</span><span>THINK · CODE · CONNECT</span></footer>
-</main></body></html>
+</main><script src="js/home.js"></script></body></html>
