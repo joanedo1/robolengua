@@ -36,6 +36,7 @@
 .scratch-frame{position:relative;width:100%;max-width:485px;margin:18px auto 0;aspect-ratio:485/402}
 .scratch-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .scratch-open-link{display:flex;justify-content:center;margin:16px auto 4px}
+#scratchClassJoinButton[hidden],#scratchRegistrationCheck[hidden],#scratchCodeGate[hidden]{display:none!important}
 .scratch-open-link .action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 
 .scratch-pending{padding:15px;border:1px dashed #617694;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.6}
@@ -587,8 +588,9 @@ scratchResult.addEventListener("click",event=>{
 });
 if(isTestMode){
  accessPanel.hidden=true;
- scratchCodeGate.hidden=false;
- scratchClassStatus.textContent="TEST MODE · Scratch registration step bypassed.";
+ scratchCodeGate.hidden=true;
+ scratchRegistrationCheck.hidden=true;
+ scratchClassStatus.textContent="TEST MODE · Complete the Scratch class registration step before entering an access code.";
  challenge.hidden=false;
  document.getElementById("successPanel").hidden=false;
  document.querySelector("#successPanel .complete-kicker").textContent="TEST MODE · MISSIONS 1–3 BYPASSED";
