@@ -446,8 +446,7 @@ const scratchChallenges={
  <button class="action" id="downloadCertificate" type="button" style="margin:12px auto;padding:15px 20px">DOWNLOAD TEAM CERTIFICATE · PDF</button>
  <p class="feedback" id="certificateFeedback" aria-live="polite"></p>
 </section>
-<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1452112315/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 3"></iframe></div>
-<div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1452112315" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
+
 `}
 };
 function showScratchChallenge(code){
@@ -526,39 +525,153 @@ if(isTestMode){
  document.querySelector("#successPanel > p").textContent="Missions 1, 2 and 3 have been marked as complete for testing. Enter a Scratch access code below to preview any challenge.";
  document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · You can preview any challenge using START27, NEXT27 or PLAY27 in this access field.";
 }
-scratchResult.addEventListener("click",event=>{if(event.target.id!=="downloadCertificate")return;
+scratchResult.addEventListener("click",async event=>{
+ if(event.target.id!=="downloadCertificate")return;
  const teamField=document.getElementById("certificateTeamInput");
  const team=(config && config.team ? config.team : teamField.value).trim().toUpperCase();
  const feedback=document.getElementById("certificateFeedback");
- if(!team){document.getElementById("certificateTeamFeedback").textContent="Enter your team name to create the certificate.";return;}
+ if(!team){
+  document.getElementById("certificateTeamFeedback").textContent="Enter your team name to create the certificate.";
+  return;
+ }
+ const button=document.getElementById("downloadCertificate");
+ button.disabled=true;
+ feedback.classList.remove("good");
+ feedback.textContent="Preparing your team certificate…";
  document.getElementById("expertTeamName").textContent=team;
- const esc=value=>String(value).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
- const stream=[
-  "0.05 0.10 0.17 rg 0 0 842 595 re f","0.08 0.16 0.25 rg 24 24 794 547 re f",
-  "0.20 0.78 0.86 RG 3 w 38 38 766 519 re S","0.74 0.95 0.43 RG 1 w 52 52 738 491 re S",
-  "BT /F1 14 Tf 0.45 0.86 0.91 rg 1 0 0 1 300 520 Tm (ROBOLENGUA  |  VIELHA 2027) Tj ET",
-  "BT /F2 34 Tf 1 1 1 rg 1 0 0 1 205 445 Tm (CERTIFICATE OF ACHIEVEMENT) Tj ET",
-  "BT /F1 16 Tf 0.82 0.88 0.94 rg 1 0 0 1 280 390 Tm (THIS CERTIFICATE IS PROUDLY AWARDED TO) Tj ET",
-  "BT /F2 38 Tf 0.45 0.86 0.91 rg 1 0 0 1 0 0 Tm 1 0 0 1 421 325 Tm ("+esc(team)+") Tj ET",
-  "BT /F1 17 Tf 1 1 1 rg 1 0 0 1 322 270 Tm (PROGRAMMING EXPERT) Tj ET",
-  "BT /F1 13 Tf 0.74 0.95 0.43 rg 1 0 0 1 252 220 Tm (FOR COMPLETING ALL THREE SCRATCH CHALLENGES) Tj ET",
-  "BT /F1 12 Tf 0.82 0.88 0.94 rg 1 0 0 1 270 155 Tm (CODE  |  CREATE  |  COMMUNICATE  |  COLLABORATE) Tj ET",
-  "BT /F1 10 Tf 0.45 0.86 0.91 rg 1 0 0 1 353 92 Tm (ROBOLENGUA 2027) Tj ET"
- ].join("\n");
- const objects=[
-  "<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
-  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
-  "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream"
- ];
- let pdf="%PDF-1.4\n";const offsets=[0];
- objects.forEach((obj,index)=>{offsets.push(pdf.length);pdf+=(index+1)+" 0 obj\n"+obj+"\nendobj\n";});
- const xref=pdf.length;pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
- for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
- pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
- const blob=new Blob([pdf],{type:"application/pdf"});const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="ROBOLENGUA_"+team+"_PROGRAMMING_EXPERT.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- feedback.textContent="Your team certificate has been downloaded.";feedback.classList.add("good");
+
+ const robotSvg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340">
+ <defs>
+  <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9fb4ca"/></linearGradient>
+  <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#1b3555"/><stop offset="1" stop-color="#071426"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <!-- antenna -->
+ <path d="M180 31V13" stroke="#a5f04b" stroke-width="8" stroke-linecap="round"/><circle cx="180" cy="10" r="8" fill="#a5f04b"/>
+ <!-- head -->
+ <rect x="76" y="35" width="208" height="144" rx="54" fill="url(#shell)" stroke="#20d9e8" stroke-width="5"/>
+ <rect x="96" y="58" width="168" height="100" rx="38" fill="url(#dark)" stroke="#294a6b" stroke-width="4"/>
+ <path d="M132 104q15-24 30 0M198 104q15-24 30 0" fill="none" stroke="#20d9e8" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+ <path d="M157 128q23 22 46 0" fill="none" stroke="#20d9e8" stroke-width="8" stroke-linecap="round"/>
+ <rect x="53" y="80" width="25" height="65" rx="12" fill="#10243b" stroke="#a5f04b" stroke-width="6"/>
+ <rect x="282" y="80" width="25" height="65" rx="12" fill="#10243b" stroke="#a5f04b" stroke-width="6"/>
+ <!-- body -->
+ <path d="M112 181Q180 160 248 181L270 258Q180 287 90 258Z" fill="url(#shell)" stroke="#20d9e8" stroke-width="5"/>
+ <path d="M143 197h74q12 0 12 12v37q-49 25-98 0v-37q0-12 12-12" fill="#10243b" stroke="#284b6d" stroke-width="4"/>
+ <circle cx="180" cy="224" r="24" fill="#071426" stroke="#20d9e8" stroke-width="4"/>
+ <path d="M165 224l10-9v18zm30 0l-10-9v18zM179 211l-6 26" fill="none" stroke="#20d9e8" stroke-width="4" stroke-linejoin="round"/>
+ <!-- arms -->
+ <path d="M111 194L68 224" stroke="#dce8f4" stroke-width="27" stroke-linecap="round"/>
+ <path d="M249 194l38 39" stroke="#dce8f4" stroke-width="27" stroke-linecap="round"/>
+ <circle cx="65" cy="225" r="19" fill="#10243b" stroke="#a5f04b" stroke-width="5"/>
+ <circle cx="289" cy="235" r="18" fill="#10243b" stroke="#a5f04b" stroke-width="5"/>
+ <!-- thumbs up -->
+ <path d="M53 219q-10-17-4-30l10-22q5-10 14-4l-2 24q16-7 25 3l-2 25q-5 15-23 17z" fill="url(#shell)" stroke="#20d9e8" stroke-width="4"/>
+ <!-- legs and boots -->
+ <path d="M132 260l-9 40M228 260l9 40" stroke="#dce8f4" stroke-width="27" stroke-linecap="round"/>
+ <path d="M100 296h48l12 22q-5 13-21 13h-48q-10-10 9-35M212 296h48l9 35q-8 9-20 0h-43q-8-14 6-35" fill="url(#dark)" stroke="#20d9e8" stroke-width="4"/>
+ <path d="M108 321h39M218 321h39" stroke="#a5f04b" stroke-width="6" stroke-linecap="round"/>
+ </svg>`;
+ const svgUrl="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(robotSvg);
+ const robotImage=new Image();
+ robotImage.onload=()=>{
+  try{
+   const canvas=document.createElement("canvas");
+   canvas.width=1684;canvas.height=1190;
+   const ctx=canvas.getContext("2d");
+   const W=canvas.width,H=canvas.height;
+   const roundRect=(x,y,w,h,r,fill,stroke,lineWidth=1)=>{
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}
+   };
+   ctx.fillStyle="#071426";ctx.fillRect(0,0,W,H);
+   roundRect(48,48,W-96,H-96,34,"#10243b");
+   roundRect(62,62,W-124,H-124,30,null,"#20d9e8",5);
+   roundRect(82,82,W-164,H-164,24,null,"#a5f04b",2);
+   // circuit traces in both lower corners
+   ctx.strokeStyle="#24536a";ctx.lineWidth=3;
+   [110,157,204].forEach(y=>{
+    ctx.beginPath();ctx.moveTo(110,y+720);ctx.lineTo(205,y+720);ctx.lineTo(205,y+740);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W-110,y+720);ctx.lineTo(W-205,y+720);ctx.lineTo(W-205,y+740);ctx.stroke();
+   });
+   ctx.textAlign="center";
+   ctx.fillStyle="#20d9e8";ctx.font="bold 27px Arial";
+   ctx.fillText("ROBOLENGUA  |  VIELHA 2027",W/2,112);
+   ctx.fillStyle="#b9d2e2";ctx.font="17px Arial";
+   ctx.fillText("CODE  ·  CREATE  ·  COMMUNICATE  ·  COLLABORATE",W/2,145);
+   ctx.drawImage(robotImage,W/2-145,165,290,274);
+   ctx.fillStyle="#f4faff";ctx.font="bold 46px Arial";
+   ctx.fillText("CERTIFICATE OF ACHIEVEMENT",W/2,510);
+   ctx.fillStyle="#b9d2e2";ctx.font="19px Arial";
+   ctx.fillText("THIS CERTIFICATE IS PROUDLY AWARDED TO",W/2,565);
+   // Team name sized to fit the certificate.
+   let teamSize=76;
+   ctx.font="bold "+teamSize+"px Arial";
+   while(ctx.measureText(team).width>W-300 && teamSize>38){teamSize-=2;ctx.font="bold "+teamSize+"px Arial";}
+   ctx.fillStyle="#20d9e8";
+   ctx.fillText(team,W/2,660);
+   ctx.fillStyle="#a5f04b";ctx.font="bold 35px Arial";
+   ctx.fillText("PROGRAMMING EXPERT",W/2,725);
+   ctx.fillStyle="#f4faff";ctx.font="bold 19px Arial";
+   ctx.fillText("FOR COMPLETING ALL THREE SCRATCH CHALLENGES",W/2,775);
+   ctx.fillStyle="#20d9e8";ctx.font="bold 18px Arial";
+   ctx.fillText("CODE  ·  CREATE  ·  COMMUNICATE  ·  COLLABORATE",W/2,825);
+   ctx.fillStyle="#b9d2e2";ctx.font="bold 15px Arial";
+   ctx.fillText("ROBOTICS  •  CODING  •  CREATIVITY",W/2,1090);
+
+   const jpegData=canvas.toDataURL("image/jpeg",0.94).split(",")[1];
+   const raw=atob(jpegData);
+   const imageBytes=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)imageBytes[i]=raw.charCodeAt(i);
+   const enc=new TextEncoder();
+   const ascii=s=>enc.encode(s);
+   const concat=parts=>{
+    const total=parts.reduce((n,p)=>n+p.length,0);
+    const out=new Uint8Array(total);let offset=0;
+    parts.forEach(p=>{out.set(p,offset);offset+=p.length;});
+    return out;
+   };
+   const contentStream=ascii("q\n842 0 0 595 0 0 cm\n/Im0 Do\nQ");
+   const objects=[
+    ascii("<< /Type /Catalog /Pages 2 0 R >>"),
+    ascii("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"),
+    ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>"),
+    concat([ascii("<< /Type /XObject /Subtype /Image /Width 1684 /Height 1190 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+imageBytes.length+" >>\nstream\n"),imageBytes,ascii("\nendstream")]),
+    concat([ascii("<< /Length "+contentStream.length+" >>\nstream\n"),contentStream,ascii("\nendstream")])
+   ];
+   const parts=[ascii("%PDF-1.4\n%âãÏÓ\n")];
+   const offsets=[0];let byteOffset=parts[0].length;
+   objects.forEach((obj,i)=>{
+    offsets.push(byteOffset);
+    const part=concat([ascii((i+1)+" 0 obj\n"),obj,ascii("\nendobj\n")]);
+    parts.push(part);byteOffset+=part.length;
+   });
+   const xrefOffset=byteOffset;
+   let xref="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
+   for(let i=1;i<offsets.length;i++)xref+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+   xref+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xrefOffset+"\n%%EOF";
+   parts.push(ascii(xref));
+   const pdfBlob=new Blob(parts,{type:"application/pdf"});
+   const url=URL.createObjectURL(pdfBlob);
+   const a=document.createElement("a");
+   a.href=url;a.download="ROBOLENGUA_"+team+"_PROGRAMMING_EXPERT.pdf";
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+   feedback.textContent="Your team certificate has been downloaded.";
+   feedback.classList.add("good");
+  }catch(error){
+   console.error("Certificate generation failed:",error);
+   feedback.textContent="The certificate could not be generated. Please try again.";
+   feedback.classList.remove("good");
+  }finally{button.disabled=false;}
+ };
+ robotImage.onerror=()=>{
+  button.disabled=false;
+  feedback.textContent="The certificate robot could not be loaded. Please try again.";
+  feedback.classList.remove("good");
+ };
+ robotImage.src=svgUrl;
 });
 document.getElementById("transmitButton").addEventListener("click",()=>{
  const input=document.getElementById("finalCode");
