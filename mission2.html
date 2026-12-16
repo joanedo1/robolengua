@@ -23,9 +23,9 @@
 @media(max-width:720px){.decoder-guide{grid-template-columns:1fr}.mission-intro{padding-top:40px}.team-code{gap:6px}.alphabet-key{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:420px){.team-card{padding:14px}.binary{font-size:12px;padding:10px 1px}.number-input{font-size:14px;padding:10px 1px}.name-entry{flex-direction:column}.name-entry .decode-button{min-height:42px}}
 </style>
-</head>
+\n<style>.test-mode-exit{margin-left:auto;margin-right:18px;padding:9px 12px;border:1px solid #f3a64b;border-radius:5px;background:#3a2a19;color:#ffd49a;font:700 10px var(--mono);letter-spacing:.06em;cursor:pointer}.test-mode-exit:hover{background:#53391f}@media(max-width:480px){.test-mode-exit{margin-right:8px;padding:7px 8px;font-size:8px}.topbar-tag{display:none}}</style>\n</head>
 <body>
-<div class="topbar"><a class="brand" href="index.html"><span class="brand-mark brand-bot"><span></span></span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span></div>
+<div class="topbar"><a class="brand" href="index.html"><span class="brand-mark brand-bot"><span></span></span> ROBOLENGUA</a><span class="topbar-tag">ENGLISH × FRANÇAIS × ROBOTICS</span><button id="exitTestMode" class="test-mode-exit" type="button" hidden>EXIT TEST MODE ✕</button></div>
 <main class="shell">
 <section class="mission-intro">
 <div class="eyebrow"><span class="pulse"></span> SYSTEM RECOVERY PROTOCOL <span class="eyebrow-code">#002</span></div>
@@ -177,4 +177,17 @@ if(!authorised){
  }
 }
 </script>
-</body></html>
+\n<script>
+(() => {
+  const button = document.getElementById("exitTestMode");
+  if (localStorage.getItem("roboLinguaTestMode") !== "complete") return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    localStorage.removeItem("roboLinguaTestMode");
+    localStorage.removeItem("roboLinguaStation1");
+    localStorage.removeItem("roboLinguaMission2Numbers-PIXEL");
+    localStorage.removeItem("roboLinguaMission2Name-PIXEL");
+    window.location.href = "mission1.html";
+  });
+})();
+</script>\n</body></html>
