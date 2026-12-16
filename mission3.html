@@ -276,12 +276,22 @@ const scratchChallenges={
 </ul>
 <p class="scratch-note"><strong>Costumes:</strong> <code>robot</code> = standing and speaking · <code>walk 1–3</code> = moving · <code>celebrate</code> = finish.</p>
 <p><strong>Click the green flag and test your journey!</strong></p>
+<div class="scratch-gate" data-next="NEXT27" data-next-challenge="2" style="margin-top:22px;padding:16px;border:1px solid #40516e;border-radius:8px;background:#0b1426">
+ <div class="card-label">TEACHER VALIDATION · NEXT CHALLENGE</div>
+ <p>Show your completed project to your teacher. Enter the access code they give you to unlock the next challenge.</p>
+ <form class="access-form challenge-gate-form">
+  <label class="sr-only">Next challenge access code</label>
+  <input class="text-input challenge-gate-code" type="text" maxlength="12" autocomplete="off" placeholder="ENTER NEXT ACCESS CODE" required>
+  <button class="action challenge-gate-validate" type="submit">VALIDATE CODE</button>
+ </form>
+ <p class="feedback challenge-gate-feedback" aria-live="polite"></p>
+ <button class="action challenge-complete-button" type="button" disabled style="margin-top:10px;width:100%">MISSION COMPLETE! · OPEN CHALLENGE 2</button>
+</div>
 </section>
 <div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451612252/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 1"></iframe></div>
 <div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451612252" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
 `},
- "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:`
-<section class="scratch-instructions">
+ "NEXT27":{number:2,title:"SCRATCH CHALLENGE 2",html:`<section class="scratch-instructions">
 <div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
 <h3>🤖 MISSION 2 – THE ROBOT'S LANGUAGE LAB</h3>
 <p>Welcome to the ROBO LENGUA technology lab!</p>
@@ -329,15 +339,24 @@ const scratchChallenges={
 <li>The robot detects the laptop.</li>
 <li>The robot says the correct English word when touching each object.</li>
 </ul>
-<div class="scratch-mission-complete">MISSION COMPLETE!</div>
 <p>Can you explore the whole laboratory and discover all three objects?</p>
+<div class="scratch-gate" data-next="FINAL27" data-next-challenge="3" style="margin-top:22px;padding:16px;border:1px solid #40516e;border-radius:8px;background:#0b1426">
+ <div class="card-label">TEACHER VALIDATION · NEXT CHALLENGE</div>
+ <p>Show your completed project to your teacher. Enter the access code they give you to unlock the final challenge.</p>
+ <form class="access-form challenge-gate-form">
+  <label class="sr-only">Final challenge access code</label>
+  <input class="text-input challenge-gate-code" type="text" maxlength="12" autocomplete="off" placeholder="ENTER NEXT ACCESS CODE" required>
+  <button class="action challenge-gate-validate" type="submit">VALIDATE CODE</button>
+ </form>
+ <p class="feedback challenge-gate-feedback" aria-live="polite"></p>
+ <button class="action challenge-complete-button" type="button" disabled style="margin-top:10px;width:100%">MISSION COMPLETE! · OPEN CHALLENGE 3</button>
+</div>
 <p><strong>Remember: Code, create and communicate!</strong></p>
 </section>
 <div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451949495/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 2"></iframe></div>
 <div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451949495" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
 `},
- "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:`
-<section class="scratch-instructions">
+ "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:`<section class="scratch-instructions">
 <div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
 <h3>🤖 THE ROBOT'S TECHNOLOGY TOUR</h3>
 <p>Welcome to our Technology Centre!</p>
@@ -399,21 +418,51 @@ const scratchChallenges={
 <div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1452112315" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
 `}
 };
-scratchAccessForm.addEventListener("submit",event=>{
- event.preventDefault();
- const code=scratchCodeInput.value.trim().toUpperCase();
+function showScratchChallenge(code){
  const selected=scratchChallenges[code];
- scratchFeedback.classList.remove("good");
- if(!selected){
-  scratchFeedback.textContent="CODE NOT RECOGNISED. Check it with your teacher.";
-  scratchResult.hidden=true;
-  return;
- }
+ if(!selected)return;
  scratchFeedback.textContent="ACCESS GRANTED · "+selected.title;
  scratchFeedback.classList.add("good");
  scratchResult.innerHTML='<div class="card-label">ACCESS GRANTED · CHALLENGE '+selected.number+'</div><h2>'+selected.title+'</h2>'+selected.html;
  scratchResult.hidden=false;
  scratchResult.scrollIntoView({behavior:"smooth",block:"start"});
+}
+scratchAccessForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ const code=scratchCodeInput.value.trim().toUpperCase();
+ const allowed=isTestMode ? ["START27","NEXT27","PLAY27"].includes(code) : code==="START27";
+ if(!allowed){
+  scratchFeedback.classList.remove("good");
+  scratchFeedback.textContent="CODE NOT RECOGNISED. Ask your teacher for the correct access code.";
+  scratchResult.hidden=true;
+  return;
+ }
+ showScratchChallenge(code);
+});
+scratchResult.addEventListener("submit",event=>{
+ const gateForm=event.target.closest(".challenge-gate-form");
+ if(!gateForm)return;
+ event.preventDefault();
+ const gate=gateForm.closest(".scratch-gate");
+ const expected=gate.dataset.next;
+ const entered=gateForm.querySelector(".challenge-gate-code").value.trim().toUpperCase();
+ const feedback=gate.querySelector(".challenge-gate-feedback");
+ const completeButton=gate.querySelector(".challenge-complete-button");
+ if(entered!==expected){
+  feedback.textContent="CODE NOT RECOGNISED. Check it with your teacher.";
+  feedback.classList.remove("good");
+  completeButton.disabled=true;
+  return;
+ }
+ feedback.textContent="ACCESS GRANTED · NEXT CHALLENGE UNLOCKED.";
+ feedback.classList.add("good");
+ completeButton.disabled=false;
+});
+scratchResult.addEventListener("click",event=>{
+ const button=event.target.closest(".challenge-complete-button");
+ if(!button||button.disabled)return;
+ const gate=button.closest(".scratch-gate");
+ showScratchChallenge(gate.dataset.nextChallenge==="2"?"NEXT27":"PLAY27");
 });
 if(isTestMode){
  accessPanel.hidden=true;
@@ -422,7 +471,7 @@ if(isTestMode){
  document.querySelector("#successPanel .complete-kicker").textContent="TEST MODE · MISSIONS 1–3 BYPASSED";
  document.querySelector("#successPanel h2").textContent="TEST ACCESS GRANTED!";
  document.querySelector("#successPanel > p").textContent="Missions 1, 2 and 3 have been marked as complete for testing. Enter a Scratch access code below to preview any challenge.";
- document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · Choose START27, NEXT27 or PLAY27 to preview the corresponding Scratch challenge.";
+ document.querySelector("#successPanel .teacher-reminder").textContent="TEST MODE · You can preview any challenge using START27, NEXT27 or PLAY27 in this access field.";
 }
 document.getElementById("transmitButton").addEventListener("click",()=>{
  const input=document.getElementById("finalCode");
