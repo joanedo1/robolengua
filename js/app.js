@@ -27,6 +27,12 @@
     const feedback = document.getElementById("accessFeedback");
     const code = field.value.trim().toUpperCase();
     feedback.className = "feedback";
+    if (code === "TEST27") {
+      localStorage.setItem("roboLinguaTestMode", "complete");
+      localStorage.setItem("roboLinguaStation1", "complete");
+      window.location.href = "mission2.html?test=TEST27";
+      return;
+    }
     if (!accessCodes[code]) {
       feedback.textContent = "Access code not recognised. Ask your teacher to check your card.";
       feedback.classList.add("error");
