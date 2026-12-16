@@ -334,7 +334,68 @@ const scratchChallenges={
 <div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1451949495/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 2"></iframe></div>
 <div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1451949495" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
 `},
- "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:'<div class="scratch-pending">Access code accepted. The Scratch project for Challenge 3 has not been added yet.</div>'}
+ "PLAY27":{number:3,title:"SCRATCH CHALLENGE 3",html:`
+<section class="scratch-instructions">
+<div class="scratch-instructions-kicker">YOUR TASK · STEP BY STEP</div>
+<h3>🤖 THE ROBOT'S TECHNOLOGY TOUR</h3>
+<p>Welcome to our Technology Centre!</p>
+<p>Your mission is to guide visitors through three rooms. Use <strong>click events</strong> to open doors and <strong>backdrop changes</strong> to move between rooms.</p>
+<h4>1. SET UP THE LOBBY</h4>
+<p>When the green flag is clicked:</p>
+<ul>
+<li>Show the three entrance doors and place them in their marked positions.</li>
+<li>Hide the Lobby Door.</li>
+<li>Show the robot on its starting platform with the <code>idle</code> costume.</li>
+<li>Make the robot say <strong>WELCOME TO OUR TECHNOLOGY CENTRE!</strong></li>
+</ul>
+<h4>2. OPEN THE ROOMS</h4>
+<p>Program each entrance door. When it is clicked, change to its room backdrop.</p>
+<table class="scratch-object-table">
+<thead><tr><th>Door</th><th>Backdrop</th></tr></thead>
+<tbody>
+<tr><td>Door 1</td><td><strong>3D PRINTING ROOM</strong></td></tr>
+<tr><td>Door 2</td><td><strong>ROBOTICS ROOM</strong></td></tr>
+<tr><td>Door 3</td><td><strong>PROGRAMMING ROOM</strong></td></tr>
+</tbody>
+</table>
+<p>Use <code>when this sprite clicked</code> and <code>switch backdrop to</code>. Click the door sprite, not the background.</p>
+<h4>3. VISIT EACH ROOM</h4>
+<p>Use <code>when backdrop switches to</code> for each room. In every room:</p>
+<ul>
+<li>Hide the three entrance doors and show the Lobby Door.</li>
+<li>Place the Lobby Door in its marked position.</li>
+<li>Show the robot on the room's starting platform.</li>
+<li>Choose the costume for that room and make the robot explain it.</li>
+</ul>
+<p><strong>3D PRINTING ROOM</strong><br>WELCOME TO THE 3D PRINTING ROOM!<br>3D PRINTERS CREATE OBJECTS FROM DIGITAL DESIGNS, LAYER BY LAYER.</p>
+<p><strong>ROBOTICS ROOM</strong><br>WELCOME TO THE ROBOTICS ROOM!<br>ROBOTS CAN MOVE, BUILD THINGS AND HELP PEOPLE WITH DIFFERENT TASKS.</p>
+<p><strong>PROGRAMMING ROOM</strong><br>WELCOME TO THE PROGRAMMING ROOM!<br>PROGRAMMING MEANS WRITING CODE TO CONTROL COMPUTERS, ROBOTS AND MACHINES.</p>
+<h4>4. RETURN TO THE LOBBY</h4>
+<p>When the Lobby Door is clicked:</p>
+<ul>
+<li>Switch the backdrop to <code>LOBBY</code>.</li>
+<li>Hide the Lobby Door and show the three entrance doors again.</li>
+<li>Place the robot on its starting platform and switch to <code>idle</code>.</li>
+<li>Make the robot say <strong>WELCOME BACK! CHOOSE ANOTHER ROOM!</strong></li>
+</ul>
+<h4>SCRATCH BLOCKS TO USE</h4>
+<p><code>when green flag clicked</code> · <code>when this sprite clicked</code> · <code>when backdrop switches to</code> · <code>switch backdrop to</code> · <code>go to x: y:</code> · <code>show</code> · <code>hide</code> · <code>switch costume to</code> · <code>say</code></p>
+<h4>FINAL CHECKLIST</h4>
+<ul class="scratch-checklist">
+<li>The three doors appear in the lobby.</li>
+<li>Each door opens a different room when clicked.</li>
+<li>The lobby doors hide and the return door appears in each room.</li>
+<li>The robot appears in the correct position and changes costume in each room.</li>
+<li>The robot explains what happens in all three rooms.</li>
+<li>Clicking the return door takes you back to the lobby.</li>
+<li>You can visit all three rooms in any order.</li>
+</ul>
+<p class="scratch-note"><strong>IMPORTANT:</strong> You do not need <code>broadcast</code> blocks. Use click events and backdrop changes to control your characters.</p>
+<p><strong>Test your project:</strong> visit all three rooms and return to the lobby!</p>
+</section>
+<div class="scratch-frame"><iframe src="https://scratch.mit.edu/projects/1452112315/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Scratch Challenge 3"></iframe></div>
+<div class="scratch-open-link"><a class="action" href="https://scratch.mit.edu/projects/1452112315" target="_blank" rel="noopener noreferrer">OPEN PROJECT IN SCRATCH ↗</a></div>
+`}
 };
 scratchAccessForm.addEventListener("submit",event=>{
  event.preventDefault();
